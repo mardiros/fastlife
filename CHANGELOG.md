@@ -1,3 +1,6 @@
+## 0.45.1  - Released on 2026-11-27
+* Upgrade tahamagane internal dependency.
+
 ## 0.45.0  - Released on 2026-11-12
 * Add support of python 3.14 and 3.15.
 * Update internal dependencies.
