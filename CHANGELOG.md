@@ -1,3 +1,9 @@
+## 0.46.0  - Released on 2026-11-30
+* Breaking change. `@exception_handler` and {func}`fastlife.Configurator.add_exception_handler` does
+not have a status_code paramer anymore. the Response of the function has to specify the status code.
+* {class}`fastlife.InlineTemplate` now has new attribute `http_status_code` and `http_headers` to
+specify http response status and header easily.
+
 ## 0.45.1  - Released on 2026-11-27
 * Upgrade tahamagane internal dependency.
 
@@ -10,7 +16,7 @@
 
 ## 0.43.0  - Released on 2026-02-08
 * Breaking change: Don't run the job scheduler based on APScheduler by default.
-  * now, it must be installed using the new configuration method {func}`Configurator.set_job_scheduler`
+  * now, it must be installed using the new configuration method {func}`fastlife.Configurator.set_job_scheduler`
 * The settings `scheduler_class` has been removed.
 
 ## 0.42.1  - Released on 2026-01-27
