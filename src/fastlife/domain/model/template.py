@@ -24,11 +24,14 @@ class InlineTemplate(BaseModel):
     template: ClassVar[str]
     """The template string to render."""
 
+    http_status_code: int = Field(default=200)
+    """Inject http status code in the response."""
+
     http_headers: Mapping[str, str] = Field(default_factory=dict)
     """Inject http headers in the response"""
 
 
 class XTemplate(InlineTemplate):
-    """Template that render XComponent"""
+    """Template that render XComponents."""
 
     namespace: ClassVar[str] = DEFAULT_CATALOG_NS

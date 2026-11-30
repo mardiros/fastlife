@@ -1,3 +1,5 @@
+from pydantic import Field
+
 from fastlife import Request, Response, XTemplate, exception_handler, view_config
 from tests.fastlife_app.components.helloworld import x_component
 
@@ -42,11 +44,13 @@ class YourFault(Exception):
 
 class Error500(XTemplate):
     template = """<E500 message={message} />"""
+    http_status_code: int = Field(default=500)
     message: str
 
 
 class Error422(XTemplate):
     template = """<E422 message={message} />"""
+    http_status_code: int = Field(default=422)
     message: str
 
 
@@ -55,14 +59,14 @@ def my_good_handler(request: Request, exc: MyGoodException) -> Error500:
     return Error500(message="It's a trap")
 
 
-@exception_handler(MyUglyException, status_code=500)
+@exception_handler(MyUglyException)
 def my_ugly_handler(request: Request, exc: MyUglyException) -> Response:
     return Response(
         "It's a trap", headers={"Content-Type": "text/plain"}, status_code=400
     )
 
 
-@exception_handler(YourFault, status_code=422)
+@exception_handler(YourFault)
 def your_fault_handler(request: Request, exc: YourFault) -> Error422:
     return Error422(message=exc.message)
 

@@ -6,11 +6,7 @@ from typing import Any
 from fastlife.adapters.tamahagane import RegistryHub, th_attach
 
 
-def exception_handler(
-    exception: type[Exception],
-    *,
-    status_code: int | None = None,
-) -> Callable[..., Any]:
+def exception_handler(exception: type[Exception]) -> Callable[..., Any]:
     """
     A decorator function to add an exception handler in the app.
 
@@ -24,7 +20,6 @@ def exception_handler(
             registry.fastlife.add_exception_handler(
                 exception,
                 wrapped,
-                **({} if status_code is None else {"status_code": status_code}),
             )
 
         th_attach(wrapped, callback)
