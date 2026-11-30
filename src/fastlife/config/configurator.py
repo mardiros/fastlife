@@ -655,7 +655,6 @@ class GenericConfigurator(Generic[TRegistry]):
         endpoint: Callable[..., Any],
         *,
         permission: str | None = None,
-        template: str | None = None,
         status_code: int | None = None,
         methods: list[str] | None = None,
     ) -> Self:
