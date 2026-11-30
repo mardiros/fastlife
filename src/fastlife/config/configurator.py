@@ -684,6 +684,7 @@ class GenericConfigurator(Generic[TRegistry]):
             dependencies.append(Depends(check_permission(permission)))
 
         if is_inline_template_returned(endpoint):
+
             async def render(
                 request: Request,
                 resp: Annotated[Response | InlineTemplate, Depends(endpoint)],
@@ -697,6 +698,7 @@ class GenericConfigurator(Generic[TRegistry]):
                     params=resp,
                     globals=globs,
                 )
+
             self._current_router.add_api_route(
                 path,
                 render,
@@ -740,8 +742,6 @@ class GenericConfigurator(Generic[TRegistry]):
             ...,
             "Response | InlineTemplate | Coroutine[Any, Any, Response | InlineTemplate]",
         ],
-        *,
-        status_code: int = 500,
     ) -> Self:
         """
         Add an exception handler the application.
@@ -765,7 +765,6 @@ class GenericConfigurator(Generic[TRegistry]):
             return req.registry.get_renderer(resp)(req).render(
                 resp.template,
                 params=resp,
-                status_code=status_code,
                 globals=(await self._build_renderer_globals(req)),
             )
 

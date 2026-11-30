@@ -44,7 +44,6 @@ class AbstractTemplateRenderer(abc.ABC, Generic[TInlineTemplate]):
         self,
         template: str,
         *,
-        status_code: int = 200,
         content_type: str = "text/html",
         globals: Mapping[str, Any] | None = None,
         params: TInlineTemplate,
@@ -58,7 +57,7 @@ class AbstractTemplateRenderer(abc.ABC, Generic[TInlineTemplate]):
         data = self.render_template(params)
         resp = Response(
             data,
-            status_code=status_code,
+            status_code=params.http_status_code,
             headers={"Content-Type": content_type, **params.http_headers},
         )
         resp.set_cookie(
