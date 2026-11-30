@@ -57,7 +57,9 @@ class AbstractTemplateRenderer(abc.ABC, Generic[TInlineTemplate]):
             self.globals.update(globals)
         data = self.render_template(params)
         resp = Response(
-            data, status_code=status_code, headers={"Content-Type": content_type}
+            data,
+            status_code=status_code,
+            headers={"Content-Type": content_type, **params.http_headers},
         )
         resp.set_cookie(
             request.csrf_token.name,

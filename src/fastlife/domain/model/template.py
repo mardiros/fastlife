@@ -1,8 +1,9 @@
 """Inline templates."""
 
+from collections.abc import Mapping
 from typing import ClassVar
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from pydantic.config import ConfigDict
 
 from fastlife.adapters.xcomponent.registry import DEFAULT_CATALOG_NS
@@ -22,6 +23,9 @@ class InlineTemplate(BaseModel):
 
     template: ClassVar[str]
     """The template string to render."""
+
+    http_headers: Mapping[str, str] = Field(default_factory=dict)
+    """Inject http headers in the response"""
 
 
 class XTemplate(InlineTemplate):
