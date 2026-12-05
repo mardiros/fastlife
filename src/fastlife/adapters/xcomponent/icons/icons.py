@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import Literal
 from zipfile import ZipFile
 
+from markupsafe import Markup
+
 from fastlife.adapters.xcomponent.registry import (
     BUILTINS_CATALOG_NS,
     x_component,
@@ -45,7 +47,7 @@ def load_icon(
     id: str | None = None,
     title: str | None = None,
     class_: str | None = None,
-) -> str:
+) -> Markup:
     """
     Function to load the icon behind the scene for  the ``<Icon>`` component.
 
@@ -57,7 +59,7 @@ def load_icon(
     """
     icon = get_from_zip(name, mode)
     if not icon:
-        return ""
+        return Markup("")
 
     attrs = ""
     if id:
@@ -72,7 +74,7 @@ def load_icon(
             rf"\1><title>{html.escape(title)}</title></path>",
             icon,
         )
-    return icon
+    return Markup(icon)
 
 
 @x_component(namespace=BUILTINS_CATALOG_NS)
