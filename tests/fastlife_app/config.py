@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI
+from starlette.datastructures import URLPath
 
 from fastlife import (
     ASGIRequest,
@@ -47,7 +48,7 @@ MyConfigurator = GenericConfigurator[MyRegistry]
 
 
 class I18nRequest(GenericRequest[TRegistry, TIdentity, TClaimedIdentity]):
-    def url_path_for(self, name: str, /, **path_params: Any) -> str:
+    def url_path_for(self, name: str, /, **path_params: Any) -> URLPath:
         return super().url_path_for(name, locale=self.locale_name, **path_params)
 
 
