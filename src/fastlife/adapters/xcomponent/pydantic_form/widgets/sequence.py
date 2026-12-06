@@ -1,8 +1,8 @@
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
-from markupsafe import Markup
 from pydantic import Field
+from xcomponent import Markup
 
 from fastlife.domain.model.template import XTemplate
 
@@ -63,7 +63,7 @@ class SequenceWidget(Widget[Sequence[TWidget]]):
 
     item_type: type[Any]
     wrapped_type: TypeWrapper | None = Field(default=None)
-    children_widgets: list[str] | None = Field(default=None)
+    children_widgets: list[Markup] | None = Field(default=None)
 
     def build_item_type(self, route_prefix: str) -> TypeWrapper:
         return TypeWrapper(self.item_type, route_prefix, self.name, self.token)
@@ -71,7 +71,5 @@ class SequenceWidget(Widget[Sequence[TWidget]]):
     def to_html(self, renderer: "AbstractTemplateRenderer[XTemplate]") -> Markup:
         """Return the html version."""
         self.wrapped_type = self.build_item_type(renderer.route_prefix)
-        self.children_widgets = [
-            Markup(item.to_html(renderer)) for item in self.value or []
-        ]
+        self.children_widgets = [item.to_html(renderer) for item in self.value or []]
         return Markup(renderer.render_template(self))

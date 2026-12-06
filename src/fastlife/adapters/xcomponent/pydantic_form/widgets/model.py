@@ -3,8 +3,8 @@
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
-from markupsafe import Markup
 from pydantic import Field
+from xcomponent import Markup
 
 from fastlife.domain.model.template import XTemplate
 
@@ -45,7 +45,7 @@ class ModelWidget(Widget[Sequence[TWidget]]):
     """
 
     nested: bool = Field(default=False)
-    children_widgets: list[str] | None = Field(default=None)
+    children_widgets: list[Markup] | None = Field(default=None)
 
     def to_html(self, renderer: "AbstractTemplateRenderer[XTemplate]") -> Markup:
         """Return the html version."""

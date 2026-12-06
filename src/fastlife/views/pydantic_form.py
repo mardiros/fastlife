@@ -35,7 +35,7 @@ async def show_widget(
         removable=removable,
         field=None,
     )
-    return Response(data, headers={"Content-Type": "text/html"})
+    return Response(data.encode(), headers={"Content-Type": "text/html"})
 
 
 @configure

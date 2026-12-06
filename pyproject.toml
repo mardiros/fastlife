@@ -26,14 +26,13 @@ dependencies = [
   "apscheduler >=3.11.2,<4",
   "fastapi[standard] >=0.162.5,<0.163",
   "itsdangerous >=2.1.2,<3",
-  "markupsafe >=2.1.3,<3",
   "multidict >=6.0.5,<7",
   "pydantic >=2.14.0,<3",
   "pydantic-settings >=2.0.3,<3",
   "python-multipart >=0.0.13,<1",
   "tamahagane>=1,<2",
   "typer >=0.21.1,<0.22.0",
-  "xcomponent >=0.13.2,<1",
+  "xcomponent >=0.13.3,<1",
 ]
 
 [project.urls]

@@ -5,6 +5,7 @@ from typing import Any
 import bs4
 import pytest
 from pydantic import BaseModel
+from xcomponent import Markup
 
 from fastlife.adapters.xcomponent.pydantic_form.widgets.base import Widget
 from fastlife.adapters.xcomponent.pydantic_form.widgets.boolean import BooleanWidget
@@ -35,7 +36,7 @@ class Foo(BaseModel): ...
 
 
 def test_render_boolean(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     boolean = BooleanWidget(name="foo", title="Foo", token="XxX")
     result = boolean.to_html(renderer)
@@ -46,7 +47,7 @@ def test_render_boolean(
 
 
 def test_render_boolean_removable(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     boolean = BooleanWidget(name="foo", title="Foo", token="XxX", removable=True)
     result = boolean.to_html(renderer)
@@ -65,7 +66,7 @@ def test_render_boolean_removable(
 )
 def test_render_date(
     renderer: XTemplateRenderer,
-    soup: Callable[[str], bs4.BeautifulSoup],
+    soup: Callable[[Markup], bs4.BeautifulSoup],
     value: date | None,
     expected: str,
 ):
@@ -99,7 +100,7 @@ def test_render_date(
 )
 def test_render_datetime(
     renderer: XTemplateRenderer,
-    soup: Callable[[str], bs4.BeautifulSoup],
+    soup: Callable[[Markup], bs4.BeautifulSoup],
     value: datetime | None,
     expected: str,
 ):
@@ -145,7 +146,7 @@ def test_render_datetime(
 def test_render_dropdown(
     params: Mapping[str, Any],
     renderer: XTemplateRenderer,
-    soup: Callable[[str], bs4.BeautifulSoup],
+    soup: Callable[[Markup], bs4.BeautifulSoup],
 ):
     boolean = DropDownWidget(
         name="foxo", title="Foo", options=params["options"], token="XxX"
@@ -163,7 +164,7 @@ def test_render_dropdown(
 
 
 def test_render_hidden(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     hid = HiddenWidget(name="foo", value="bar", token="x")
     result = hid.to_html(renderer)
@@ -174,7 +175,7 @@ def test_render_hidden(
 
 
 def test_render_text(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     hid = TextWidget(name="foo", title="Foo", value="bar", token="x")
     result = hid.to_html(renderer)
@@ -185,7 +186,7 @@ def test_render_text(
 
 
 def test_render_text_help(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     hid = TextWidget(
         name="foo", title="Foo", value="bar", token="x", hint="This is foobar"
@@ -201,7 +202,7 @@ def test_render_text_help(
 
 
 def test_render_text_removable(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     text = TextWidget(name="foo", title="Foo", token="x", removable=True)
     result = text.to_html(renderer)
@@ -210,7 +211,7 @@ def test_render_text_removable(
 
 
 def test_render_password(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     text = PasswordWidget(name="foo", title="Foo", token="x", hint="This is foobar")
     result = text.to_html(renderer)
@@ -230,7 +231,7 @@ def test_render_password(
 
 
 def test_render_mfa_code(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     text = MFACodeWidget(name="foo", title="Foo", token="x", hint="This is foobar")
     result = text.to_html(renderer)
@@ -252,7 +253,7 @@ def test_render_mfa_code(
 
 
 def test_render_mfa_code_no_focus(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     text = MFACodeWidget(name="foo", title="Foo", token="x", autofocus=False)
     result = text.to_html(renderer)
@@ -278,7 +279,7 @@ def test_render_mfa_code_no_focus(
 )
 def test_render_textarea(
     renderer: XTemplateRenderer,
-    soup: Callable[[str], bs4.BeautifulSoup],
+    soup: Callable[[Markup], bs4.BeautifulSoup],
     value: str | Sequence[str],
     expected: str,
 ):
@@ -291,7 +292,7 @@ def test_render_textarea(
 
 
 def test_render_model(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     model = ModelWidget[TextWidget](
         name="foo",
@@ -308,7 +309,7 @@ def test_render_model(
 
 
 def test_render_nested_model(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     model = ModelWidget[Widget[Builtins]](
         name="foo",
@@ -326,7 +327,7 @@ def test_render_nested_model(
 
 
 def test_render_sequence(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     model = SequenceWidget[TextWidget](
         name="foo",
@@ -348,7 +349,7 @@ def test_render_sequence(
 
 
 def test_render_checklist(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     model = ChecklistWidget(
         name="foobar",
@@ -379,7 +380,7 @@ def test_render_checklist(
 
 
 def test_render_union(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     class Foo(BaseModel):
         foo: str
@@ -401,7 +402,7 @@ def test_render_union(
 
 
 def test_render_custom(
-    renderer: XTemplateRenderer, soup: Callable[[str], bs4.BeautifulSoup]
+    renderer: XTemplateRenderer, soup: Callable[[Markup], bs4.BeautifulSoup]
 ):
     class CustomWidget(Widget[Any]):
         template = """
@@ -525,7 +526,7 @@ def test_render_custom(
 )
 def test_render_text_error(
     renderer: XTemplateRenderer,
-    soup: Callable[[str], bs4.BeautifulSoup],
+    soup: Callable[[Markup], bs4.BeautifulSoup],
     widget: Widget[Any],
 ):
     result = widget.to_html(renderer)
