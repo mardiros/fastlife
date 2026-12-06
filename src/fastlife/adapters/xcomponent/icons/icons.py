@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Literal
 from zipfile import ZipFile
 
-from markupsafe import Markup
+from xcomponent import Markup
 
 from fastlife.adapters.xcomponent.registry import (
     BUILTINS_CATALOG_NS,

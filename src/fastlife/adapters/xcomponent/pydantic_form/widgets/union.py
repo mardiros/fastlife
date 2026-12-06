@@ -5,8 +5,8 @@ Widget for field of type Union.
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING
 
-from markupsafe import Markup
 from pydantic import BaseModel, Field
+from xcomponent import Markup
 
 from fastlife.domain.model.template import XTemplate
 
@@ -89,7 +89,7 @@ class UnionWidget(Widget[TWidget]):
     children_types: Mapping[str, type[BaseModel]]
 
     types: Sequence[TypeWrapper] | None = Field(default=None)
-    child: str = Field(default="")
+    child: Markup = Field(default_factory=lambda: Markup(""))
 
     def build_types(self, route_prefix: str) -> Sequence[TypeWrapper]:
         """Wrap types in the union in order to get the in their own widgets."""
@@ -100,6 +100,6 @@ class UnionWidget(Widget[TWidget]):
 
     def to_html(self, renderer: "AbstractTemplateRenderer[XTemplate]") -> Markup:
         """Return the html version."""
-        self.child = Markup(self.value.to_html(renderer)) if self.value else ""
+        self.child = self.value.to_html(renderer) if self.value else Markup("")
         self.types = self.build_types(renderer.route_prefix)
         return Markup(renderer.render_template(self))

@@ -2,6 +2,7 @@ import bs4
 import pytest
 from fastapi import FastAPI
 from fastapi import Request as FastApiRequest
+from xcomponent import Markup
 
 from fastlife import Configurator, GenericRequest, Settings, XTemplate
 from fastlife.adapters.xcomponent.registry import NSCatalog
@@ -61,7 +62,7 @@ async def renderer(
 
 @pytest.fixture()
 def soup():
-    def bsoup(html: str):
-        return bs4.BeautifulSoup(html, "html.parser")
+    def bsoup(html: Markup):
+        return bs4.BeautifulSoup(str(html), "html.parser")
 
     return bsoup

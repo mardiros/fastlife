@@ -2,8 +2,8 @@
 
 from typing import Any
 
-from markupsafe import Markup
 from pydantic.fields import FieldInfo
+from xcomponent import Markup
 
 from fastlife import Configurator, Request, configure
 from fastlife.adapters.fastapi.form import FormModel

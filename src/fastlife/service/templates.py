@@ -12,8 +12,8 @@ import abc
 from collections.abc import Mapping
 from typing import Any, Generic, TypeVar, get_args, get_origin
 
-from markupsafe import Markup
 from pydantic.fields import FieldInfo
+from xcomponent import Markup
 
 from fastlife import Request, Response
 from fastlife.domain.model.form import FormModel

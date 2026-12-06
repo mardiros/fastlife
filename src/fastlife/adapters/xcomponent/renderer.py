@@ -8,10 +8,9 @@ More template engine can be registered using the configurator method
 from collections.abc import Mapping
 from typing import Any
 
-from markupsafe import Markup
 from pydantic import BaseModel
 from pydantic.fields import FieldInfo
-from xcomponent import Catalog
+from xcomponent import Catalog, Markup
 
 from fastlife import Request, XTemplate
 from fastlife.adapters.xcomponent.pydantic_form.widget_factory.factory import (

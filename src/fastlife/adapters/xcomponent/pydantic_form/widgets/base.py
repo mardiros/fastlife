@@ -4,8 +4,8 @@ import json
 import secrets
 from typing import TYPE_CHECKING, Any, ClassVar, Generic, Self, TypeVar
 
-from markupsafe import Markup
 from pydantic import Field, model_validator
+from xcomponent import Markup
 
 from fastlife.adapters.xcomponent.registry import PYDANTICFORM_CATALOG_NS
 from fastlife.domain.model.template import XTemplate

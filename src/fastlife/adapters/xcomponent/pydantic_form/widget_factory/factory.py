@@ -6,8 +6,8 @@ import secrets
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, get_origin
 
-from markupsafe import Markup
 from pydantic.fields import FieldInfo
+from xcomponent import Markup
 
 from fastlife.adapters.xcomponent.pydantic_form.widget_factory.date_builder import (
     DateBuilder,
@@ -100,23 +100,22 @@ class WidgetFactory:
         :param removable: Include a button to remove the model in the markup.
         :param field: only build the markup of this field is not None.
         """
-        ret = Markup()
+        ret = Markup("")
         if model.fatal_error:
             ret += Markup(
                 self.renderer.render_template(
                     OptionalFatalError(message=model.fatal_error)
                 )
             )
-        ret += Markup(
-            self.get_widget(
-                model.model.__class__,
-                model.form_data,
-                model.errors,
-                prefix=model.prefix,
-                removable=removable,
-                field=field,
-            ).to_html(self.renderer)
-        )
+        ret += self.get_widget(
+            model.model.__class__,
+            model.form_data,
+            model.errors,
+            prefix=model.prefix,
+            removable=removable,
+            field=field,
+        ).to_html(self.renderer)
+
         return ret
 
     def get_widget(
