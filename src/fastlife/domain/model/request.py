@@ -2,6 +2,8 @@
 
 from typing import TYPE_CHECKING, Any, Generic
 
+from starlette.datastructures import URLPath
+
 from fastlife.domain.model.asgi import ASGIRequest
 from fastlife.domain.model.csrf import CSRFToken, create_csrf_token
 from fastlife.domain.model.security_policy import (
@@ -74,7 +76,7 @@ class GenericRequest(ASGIRequest, Generic[TRegistry, TIdentity, TClaimedIdentity
 
         return await self.security_policy.has_permission(permission)
 
-    def url_path_for(self, name: str, /, **path_params: Any) -> str:
+    def url_path_for(self, name: str, /, **path_params: Any) -> URLPath:
         """
         Return the url pathinfo for the given route and route parameters.
 
@@ -82,4 +84,5 @@ class GenericRequest(ASGIRequest, Generic[TRegistry, TIdentity, TClaimedIdentity
         :param path_params: parameters for the route.
         """
         url_path_provider: Any = self.scope.get("router") or self.scope.get("app")
-        return url_path_provider.url_path_for(name, **path_params)
+        ret = url_path_provider.url_path_for(name, **path_params)
+        return ret
