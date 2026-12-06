@@ -1,3 +1,6 @@
+## 0.46.1  - Released on 2026-12-06
+* Remove dependency to markupsafe.
+
 ## 0.46.0  - Released on 2026-11-30
 * Breaking change. `@exception_handler` and {func}`fastlife.Configurator.add_exception_handler` does
 not have a status_code paramer anymore. the Response of the function has to specify the status code.
