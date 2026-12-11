@@ -42,9 +42,9 @@ class OptionalFatalError(XTemplate):
     template = """
     <>
       {
-        if message {
+        if (message) <>
             <FatalError message={message} />
-        }
+        </>
       }
     </>
     """

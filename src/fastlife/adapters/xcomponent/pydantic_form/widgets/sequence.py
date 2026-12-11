@@ -35,7 +35,7 @@ class SequenceWidget(Widget[Sequence[TWidget]]):
             { let container_id = id + "-children-container" }
             <div id={container_id}>
               {
-                for child in children_widgets {
+                for (child in children_widgets) {
                   child
                 }
               }

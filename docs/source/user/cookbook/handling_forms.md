@@ -53,9 +53,9 @@ class HelloWorld(XTemplate):
     <html>
         <body>
           <H1>Hello {
-              if person and person.nick {
-                <>{person.nick}</>
-              }
+              if (person and person.nick) <>
+                {person.nick}
+              </>
               else {
                 <>World</>
               }
@@ -137,9 +137,10 @@ class HelloWorld(XTemplate):
     <html>
         <body>
           <H1>Hello {
-              if person and person.nick {
-                <>{person.nick}</>
-              }
+              if (person and person.nick) <>
+                {person.nick}
+              </>
+
               else {
                 <>World</>
               }

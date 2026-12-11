@@ -31,11 +31,11 @@ class UnionWidget(Widget[TWidget]):
           </Summary>
           <div hx-sync="this" id={id + "-child"} class="flex flex-row gap-2 mt-2">
             {
-              if child {
+              if (child) {
                 child
               }
               else {
-                for typ in types {
+                for (typ in types) {
                   <Button type="button"
                     hx-target="closest div"
                     hx-get={typ.url}
@@ -70,7 +70,7 @@ class UnionWidget(Widget[TWidget]):
           </div>
           <div class="hidden" id={id + "-default-buttons"}>
             {
-              for typ in types {
+              for (typ in types) {
                 <Button type="button"
                   hx-target="closest div"
                   hx-get={typ.url}

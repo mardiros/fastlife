@@ -35,9 +35,9 @@ def OptionalErrorText(
     return """
     <>
         {
-            if text {
+            if (text) <>
                 <ErrorText text={text} class={class_} />
-            }
+            </>
         }
     </>
     """
@@ -62,12 +62,12 @@ def FatalError(
     return """
     <>
     {
-      if message {
+      if (message) <>
         <div class={class_ or globals.FATAL_ERROR_CLASS} role="alert">
           <Icon name="fire" class={icon_class or globals.FATAL_ERROR_ICON_CLASS} />
           <span class={text_class or globals.FATAL_ERROR_TEXT_CLASS}>{message}</span>
         </div>
-      }
+      </>
     }
     </>
     """
@@ -83,11 +83,11 @@ def Hint(text: str | None) -> str:
     return """
     <>
     {
-        if text {
+        if (text) <>
             <span class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
                 {text}
             </span>
-        }
+        </>
     }
     </>
     """
@@ -109,15 +109,15 @@ def Widget(
     <div id={widget_id + "-container"}>
       {children}
       {
-        if removable {
+        if (removable) <>
           <div class="my-4">
             <Button type="button"
                 onclick={"document.getElementById('" + widget_id + "-container').remove()"}
                 >
                 Remove
             </Button>
-         </div>
-        }
+          </div>
+        </>
       }
     </div>
     """

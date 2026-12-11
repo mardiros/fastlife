@@ -54,8 +54,8 @@ def A(
             hx-target={hx_target}
             hx-swap={hx_swap}
             hx-push-url={
-                if is_bool(hx_push_url) {
-                    if hx_push_url { "true" } else { false }
+                if (is_bool(hx_push_url)) {
+                    if (hx_push_url) { "true" } else { false }
                 }
                 else { hx_push_url }
             }
