@@ -1,3 +1,8 @@
+## 0.47.0  - Released on 2026-12-12
+* Breaking Changes: xcomponent syntax has changed. if and for statement
+construction use parenthesis and block of markup can be enclosed directly
+by a fragment.
+
 ## 0.46.1  - Released on 2026-12-06
 * Remove dependency to markupsafe.
 
