@@ -43,9 +43,9 @@ class DropDownWidget(Widget[str]):
         <Label for={id}>{ globals.gettext(title) }</Label>
         <Select name={name} id={id}>
           {
-            for opt in options  {
+            for (opt in options)  <>
               <DropDownWidgetOption id={id} opt={opt} value={value}/>
-            }
+            </>
           }
         </Select>
         <OptionalErrorText text={error} />

@@ -19,7 +19,7 @@ class ModelWidget(Widget[Sequence[TWidget]]):
     <Widget widget_id={id} removable={removable}>
     <div id={id}>
         {
-          if nested {
+          if (nested) <>
             <Details>
               <Summary id={id + '-summary'}>
                 <H3 class={globals.H3_SUMMARY_CLASS}>{ globals.gettext(title) }</H3>
@@ -27,15 +27,15 @@ class ModelWidget(Widget[Sequence[TWidget]]):
               </Summary>
               <div>
                 {
-                  for child in children_widgets {
+                  for (child in children_widgets) {
                     child
                   }
                 }
               </div>
             </Details>
-          }
+          </>
           else {
-            for child in children_widgets {
+            for (child in children_widgets) {
               child
             }
           }

@@ -63,9 +63,9 @@ class ChecklistWidget(Widget[Sequence[Checkable]]):
         </Summary>
         <div class="p-4">
           {
-            for v in value {
-            <PydanticFormChecklistItem value={v} />
-            }
+            for (v in value) <>
+                <PydanticFormChecklistItem value={v} />
+            </>
           }
         </div>
       </Details>

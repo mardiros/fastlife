@@ -45,11 +45,11 @@ class PasswordWidget(Widget[SecretStr]):
         <OptionalErrorText text={error} />
         <Password name={name} type={input_type} id={id}
           autocomplete={
-            if new_password {
-              <>new-password</>
+            if (new_password) {
+                "new-password"
             }
             else {
-              <>current-password</>
+                "current-password"
             }
           }
           aria-label={aria_label} placeholder={placeholder} />
@@ -98,11 +98,11 @@ class TextareaWidget(Widget[str | Sequence[str]]):
         <OptionalErrorText text={error} />
         <Textarea name={name} id={id} aria-label={aria_label}>
             {
-              if is_str(value) {
+              if (is_str(value)) {
                 value
               }
               else {
-                for v in value {
+                for (v in value) {
                   v + "\n"
                 }
               }

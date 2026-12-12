@@ -354,15 +354,20 @@ def Button(
         hx-patch={hx_patch}
         hx-delete={hx_delete}
         hx-push-url={
-            if is_bool(hx_push_url) {
-                if hx_push_url { "true" } else { false }
+            if (is_bool(hx_push_url)) {
+                if (hx_push_url) {
+                    "true"
+                }
+                else {
+                    false
+                }
             }
             else { hx_push_url }
         }
         hx-params={hx_params}
         aria-label={aria_label}
         class={
-            if full_width {
+            if (full_width) {
                 "w-full " + (class_ or globals.BUTTON_CLASS)
             }
             else {

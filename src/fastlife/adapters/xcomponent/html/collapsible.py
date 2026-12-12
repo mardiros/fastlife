@@ -64,17 +64,13 @@ def Summary(
       onclick={"document.getElementById('" + id + "-icon').classList.toggle('rotate-90')"}>
       <Icon name="chevron-right" id={id + '-icon'}
         class={
-            if open {
-                <>
-                    {globals.SUMMARY_OPEN_ICON_CLASS}
-                </>
+            if (open) {
+                globals.SUMMARY_OPEN_ICON_CLASS
             }
             else {
-                <>
-                    {globals.SUMMARY_CLOSED_ICON_CLASS}
-                </>
+                globals.SUMMARY_CLOSED_ICON_CLASS
             }
-        } />
+        }/>
         { children }
     </summary>
     """

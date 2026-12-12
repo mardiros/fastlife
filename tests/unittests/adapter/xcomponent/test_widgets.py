@@ -409,9 +409,9 @@ def test_render_custom(
         <>
             <div id={id} contenteditable>{value}</div>
             {
-                if error {
+                if (error) <>
                     <p id={id + "-error"}>{error}</p>
-                }
+                </>
             }
         </>
         """

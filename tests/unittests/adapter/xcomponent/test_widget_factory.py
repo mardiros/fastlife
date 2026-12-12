@@ -39,9 +39,9 @@ class MyWidget(Widget[str]):
         <h6>{custom_title}</title>
         <div id={id} contenteditable>{value}</div>
         {
-            if error {
+            if (error) <>
                 <p id={id + "-error"}>{error}</p>
-            }
+            </>
         }
     </>
     """
@@ -135,11 +135,11 @@ class CustomSelect(Widget[Any]):
     template = """
     <Select name={name} id={id} multiple>
       {
-        for tempo in globals.tempos {
+        for (tempo in globals.tempos) <>
             <Option value={tempo.id} selected={ value==tempo.id }>
                 {tempo.name}
             </Option>
-        }
+        </>
     }
     </Select>
     """
