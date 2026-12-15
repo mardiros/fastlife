@@ -21,7 +21,7 @@ classifiers = [
   "Typing :: Typed",
 ]
 version = "0.47.0"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<4"
 dependencies = [
   "apscheduler >=3.11.2,<4",
   "fastapi[standard] >=0.162.5,<0.163",
