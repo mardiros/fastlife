@@ -24,9 +24,9 @@ def A(
     hx_disabled_elt: str | None = None,
 ) -> str:
     """
-    Create html ``<a>`` node with htmx support by default.
-    The `hx-get` parameter is set with the href directly unless the
-    `disabled-htmx` attribute has been set.
+    Create html `<a>` node with htmx support by default.
+    The `hx-get` parameter is set with the href directly unless a `hx-get`
+    override it.
 
     :param href: Target link.
     :param id: Unique identifier of the element.
