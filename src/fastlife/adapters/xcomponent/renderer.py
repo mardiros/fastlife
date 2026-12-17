@@ -103,11 +103,18 @@ class XTemplateRenderer(AbstractTemplateRenderer[XTemplate]):
         params = {
             k: getattr(template, k) for k in template.__class__.model_fields.keys()
         }
-        return self.ns_catalog[template.namespace].render(
-            template.template,
-            globals=self.globals,
-            **params,
-        )
+        try:
+            ret = self.ns_catalog[template.namespace].render(
+                template.template,
+                globals=self.globals,
+                **params,
+            )
+        except (SyntaxError, ValueError) as exc:
+            raise SyntaxError(
+                f"{template.__class__.__module__}.{template.__class__.__qualname__}:\n"
+                f"{exc}"
+            ) from exc
+        return ret
 
 
 class XRendererFactory(AbstractTemplateRendererFactory[XTemplate]):
