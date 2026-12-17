@@ -69,14 +69,11 @@ class SetBuilder(BaseWidgetBuilder[set[Any]]):
         else:
             raise NotImplementedError  # coverage: ignore
 
-        aria_label = None
-        if field and field.json_schema_extra and not callable(field.json_schema_extra):
-            aria_label = str(field.json_schema_extra.get("aria_label"))
         return ChecklistWidget(
             name=field_name,
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=aria_label,
+            aria_label=self.get_aria_label(field),
             token=self.factory.token,
             value=choices,
             removable=removable,

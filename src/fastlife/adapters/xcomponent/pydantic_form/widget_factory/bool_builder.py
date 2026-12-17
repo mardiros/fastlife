@@ -29,16 +29,13 @@ class BoolBuilder(BaseWidgetBuilder[bool]):
         removable: bool,
     ) -> BooleanWidget:
         """Build the widget."""
-        aria_label = None
-        if field and field.json_schema_extra and not callable(field.json_schema_extra):
-            aria_label = str(field.json_schema_extra.get("aria_label"))
 
         return BooleanWidget(
             name=field_name,
             removable=removable,
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=aria_label,
+            aria_label=self.get_aria_label(field),
             token=self.factory.token,
             value=value or False,
             error=form_errors.get(field_name),

@@ -45,15 +45,12 @@ class SimpleTypeBuilder(BaseWidgetBuilder[Builtins]):
         removable: bool,
     ) -> Widget[Builtins]:
         """Build the widget."""
-        aria_label = None
-        if field and field.json_schema_extra and not callable(field.json_schema_extra):
-            aria_label = str(field.json_schema_extra.get("aria_label"))
         return TextWidget(
             name=field_name,
             placeholder=str(field.examples[0]) if field and field.examples else None,
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=aria_label,
+            aria_label=self.get_aria_label(field),
             removable=removable,
             token=self.factory.token,
             value=str(value) if value else "",

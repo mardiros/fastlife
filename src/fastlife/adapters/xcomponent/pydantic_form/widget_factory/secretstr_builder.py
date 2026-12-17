@@ -31,16 +31,13 @@ class SecretStrBuilder(BaseWidgetBuilder[SecretStr]):
         removable: bool,
     ) -> Widget[SecretStr]:
         """Build the widget."""
-        aria_label = None
-        if field and field.json_schema_extra and not callable(field.json_schema_extra):
-            aria_label = str(field.json_schema_extra.get("aria_label"))
         return PasswordWidget(
             name=field_name,
             placeholder=str(field.examples[0]) if field and field.examples else None,
             removable=removable,
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=aria_label,
+            aria_label=self.get_aria_label(field),
             token=self.factory.token,
             error=form_errors.get(field_name),
             new_password="new-password" in field.metadata if field else False,

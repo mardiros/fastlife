@@ -11,6 +11,9 @@ from lastuuid.dummies import uuidgen
 from pydantic import BaseModel, EmailStr, Field, IPvAnyAddress, SecretStr
 from pydantic.fields import FieldInfo
 
+from fastlife.adapters.xcomponent.pydantic_form.widget_factory.base import (
+    get_aria_label,
+)
 from fastlife.adapters.xcomponent.pydantic_form.widget_factory.factory import (
     WidgetFactory,
 )
@@ -146,7 +149,7 @@ class CustomSelect(Widget[Any]):
 
 
 class Banger(BaseModel):
-    name: str = Field()
+    name: str = Field(json_schema_extra={"aria_label": "awesome name"})
     tempo: Annotated[Sequence[Tempo], CustomWidget(CustomSelect)] = Field()
 
 
@@ -215,6 +218,17 @@ def factory(renderer: XTemplateRenderer):
 )
 def test_get_title(typ: type[Any], expected: str):
     assert get_title(typ) == expected
+
+
+@pytest.mark.parametrize(
+    "model,field,expected",
+    [
+        pytest.param(Banger, "name", "awesome name", id="set"),
+        pytest.param(Banger, "tempo", None, id="none"),
+    ],
+)
+def test_get_aria_label(model: type[BaseModel], field: str, expected: str | None):
+    assert get_aria_label(model.model_fields[field]) == expected
 
 
 @pytest.mark.parametrize(

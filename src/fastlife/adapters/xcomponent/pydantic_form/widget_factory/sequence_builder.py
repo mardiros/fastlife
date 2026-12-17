@@ -43,14 +43,11 @@ class SequenceBuilder(BaseWidgetBuilder[Sequence[Any]]):
             )
             for idx, v in enumerate(value)
         ]
-        aria_label = None
-        if field and field.json_schema_extra and not callable(field.json_schema_extra):
-            aria_label = str(field.json_schema_extra.get("aria_label"))
         return SequenceWidget[Any](
             name=field_name,
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=aria_label,
+            aria_label=self.get_aria_label(field),
             value=items,
             item_type=typ,
             token=self.factory.token,

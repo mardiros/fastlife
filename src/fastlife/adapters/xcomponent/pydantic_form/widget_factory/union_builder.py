@@ -164,9 +164,6 @@ class UnionBuilder(BaseWidgetBuilder[Any]):
         # FIXME Union[Sequence[FooModel]]
         # if isinstance(child, Sequence):
         #     child = child.__args__[0]
-        aria_label = None
-        if field and field.json_schema_extra and not callable(field.json_schema_extra):
-            aria_label = str(field.json_schema_extra.get("aria_label"))
         widget = UnionWidget[Any](
             name=field_name,
             # we assume those types are BaseModel
@@ -174,7 +171,7 @@ class UnionBuilder(BaseWidgetBuilder[Any]):
             children_types={v: k for k, v in types.items()},
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=aria_label,
+            aria_label=self.get_aria_label(field),
             token=self.factory.token,
             removable=removable,
             error=form_errors.get(field_name),

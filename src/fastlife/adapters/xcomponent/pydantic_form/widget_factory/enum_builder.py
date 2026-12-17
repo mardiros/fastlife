@@ -31,9 +31,6 @@ class EnumBuilder(BaseWidgetBuilder[Enum]):
         removable: bool,
     ) -> Widget[Enum]:
         """Build the widget."""
-        aria_label = None
-        if field and field.json_schema_extra and not callable(field.json_schema_extra):
-            aria_label = str(field.json_schema_extra.get("aria_label"))
         options = [(str(item.value), str(item.value)) for item in field_type]
         if isinstance(value, str):
             # if the form was invalid, we rebuild the enum with a model
@@ -51,7 +48,7 @@ class EnumBuilder(BaseWidgetBuilder[Enum]):
                 removable=removable,
                 title=field.title or "" if field else "",
                 hint=field.description if field else None,
-                aria_label=aria_label,
+                aria_label=self.get_aria_label(field),
                 token=self.factory.token,
                 value=str(value.value) if value else "",
                 error=form_errors.get(field_name),
