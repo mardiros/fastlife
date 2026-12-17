@@ -39,12 +39,12 @@ class SetBuilder(BaseWidgetBuilder[set[Any]]):
         choice_wrapper_origin = get_origin(choice_wrapper)
         if choice_wrapper_origin:
             if choice_wrapper_origin is Literal:
-                litchoice: list[str] = choice_wrapper.__args__  # type: ignore
+                litchoice: list[str] = choice_wrapper.__args__
                 choices = [
                     Checkable(
                         label=c,
                         value=c,
-                        checked=c in value if value else False,  # type: ignore
+                        checked=c in value if value else False,
                         name=field_name,
                         token=self.factory.token,
                         error=form_errors.get(f"{field_name}-{c}"),
@@ -59,7 +59,7 @@ class SetBuilder(BaseWidgetBuilder[set[Any]]):
                 Checkable(
                     label=e.value,
                     value=e.value,
-                    checked=e in value if value else False,  # type: ignore
+                    checked=e in value if value else False,
                     name=field_name,
                     token=self.factory.token,
                     error=form_errors.get(f"{field_name}-{e.name}"),
@@ -73,11 +73,7 @@ class SetBuilder(BaseWidgetBuilder[set[Any]]):
             name=field_name,
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=(
-                field.json_schema_extra.get("aria_label")  # type:ignore
-                if field and field.json_schema_extra
-                else None
-            ),
+            aria_label=self.get_aria_label(field),
             token=self.factory.token,
             value=choices,
             removable=removable,

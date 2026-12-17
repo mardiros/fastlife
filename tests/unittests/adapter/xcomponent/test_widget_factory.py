@@ -11,6 +11,9 @@ from lastuuid.dummies import uuidgen
 from pydantic import BaseModel, EmailStr, Field, IPvAnyAddress, SecretStr
 from pydantic.fields import FieldInfo
 
+from fastlife.adapters.xcomponent.pydantic_form.widget_factory.base import (
+    get_aria_label,
+)
 from fastlife.adapters.xcomponent.pydantic_form.widget_factory.factory import (
     WidgetFactory,
 )
@@ -146,7 +149,7 @@ class CustomSelect(Widget[Any]):
 
 
 class Banger(BaseModel):
-    name: str = Field()
+    name: str = Field(json_schema_extra={"aria_label": "awesome name"})
     tempo: Annotated[Sequence[Tempo], CustomWidget(CustomSelect)] = Field()
 
 
@@ -215,6 +218,17 @@ def factory(renderer: XTemplateRenderer):
 )
 def test_get_title(typ: type[Any], expected: str):
     assert get_title(typ) == expected
+
+
+@pytest.mark.parametrize(
+    "model,field,expected",
+    [
+        pytest.param(Banger, "name", "awesome name", id="set"),
+        pytest.param(Banger, "tempo", None, id="none"),
+    ],
+)
+def test_get_aria_label(model: type[BaseModel], field: str, expected: str | None):
+    assert get_aria_label(model.model_fields[field]) == expected
 
 
 @pytest.mark.parametrize(
@@ -791,7 +805,7 @@ def test_render_parametrized_custom_widget(
     model = FormModel[DummyCustomized].default("x", DummyCustomized)
     model.edit(cust)
     form = DummyForm(
-        model=model,  # type: ignore
+        model=model,
         token="tkt",
     )
 
@@ -810,7 +824,7 @@ def test_render_intenum(
     model = FormModel[DummyIntEnum].default("x", DummyIntEnum)
     model.edit(intenum)
     form = DummyForm(
-        model=model,  # type: ignore
+        model=model,
         token="tkt",
     )
 
@@ -829,7 +843,7 @@ def test_render_date(
     model = FormModel[DummyDate].default("x", DummyDate)
     model.edit(fieldset)
     form = DummyForm(
-        model=model,  # type: ignore
+        model=model,
         token="tkt",
     )
 
@@ -850,7 +864,7 @@ def test_render_datetime(
     model = FormModel[DummyDateTime].default("x", DummyDateTime)
     model.edit(fieldset)
     form = DummyForm(
-        model=model,  # type: ignore
+        model=model,
         token="tkt",
     )
 

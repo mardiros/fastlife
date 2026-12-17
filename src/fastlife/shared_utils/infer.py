@@ -61,7 +61,7 @@ def is_union(typ: type[Any]) -> bool:
             return True
 
         if type_origin is UnionType:  # T | U
-            return True
+            return True  # coverage: ignore
     return False
 
 

@@ -14,7 +14,7 @@ from fastlife.testing.testclient import WebForm
                 <button name="shoes" value="0">Choose<button>
             </form>
             """,
-            {  # type: ignore
+            {
                 "csrf": "token",
                 "shoes": "0",
                 "origin": "http://localhost.local/",
@@ -28,7 +28,7 @@ from fastlife.testing.testclient import WebForm
                 <button name="shoes" value="0">Choose<button>
             </form>
             """,
-            {  # type: ignore
+            {
                 "csrf": "token",
                 "shoes": "0",
                 "origin": "/html",
@@ -42,7 +42,7 @@ from fastlife.testing.testclient import WebForm
                 <button name="shoes" value="0">Choose<button>
             </form>
             """,
-            {  # type: ignore
+            {
                 "csrf": "token",
                 "shoes": "0",
                 "origin": "/htmx",
@@ -59,7 +59,7 @@ from fastlife.testing.testclient import WebForm
                 <button name="shoes" value="0">Choose<button>
             </form>
             """,
-            MultiDict(  # type: ignore
+            MultiDict(
                 [
                     ("colors", "green"),
                     ("colors", "blue"),
@@ -74,4 +74,4 @@ from fastlife.testing.testclient import WebForm
 )
 def test_submit(webform: WebForm, expected: str):
     resp = webform.button("Choose").submit()
-    assert resp.form._formdata == expected  # type: ignore
+    assert resp.form._formdata == expected

@@ -16,11 +16,21 @@ if TYPE_CHECKING:
 T = TypeVar("T")
 
 
+def get_aria_label(field: FieldInfo | None) -> str | None:
+    aria_label = None
+    if field and field.json_schema_extra and not callable(field.json_schema_extra):
+        aria_label = str(field.json_schema_extra.get("aria_label"))
+    return aria_label
+
+
 class BaseWidgetBuilder(abc.ABC, Generic[T]):
     """Base class for the builder of widget."""
 
     def __init__(self, factory: "WidgetFactory") -> None:
         self.factory = factory
+
+    def get_aria_label(self, field: FieldInfo | None) -> str | None:
+        return get_aria_label(field)
 
     @abc.abstractmethod
     def accept(self, typ: type[Any], origin: type[Any] | None) -> bool:

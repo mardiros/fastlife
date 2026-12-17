@@ -29,7 +29,7 @@ def test_load():
     factory = LocalizerFactory()
     factory.load("tests.fastlife_app:locales")
     assert set(
-        factory._translations.translations.keys(),  # type: ignore
+        factory._translations.translations.keys(),
     ) == {"en", "fr"}
 
 
@@ -43,7 +43,7 @@ class DummyTranslations:
 
 def test_merged_translation():
     trans = MergedTranslations()
-    assert trans._catalog == {}  # type: ignore
+    assert trans._catalog == {}
     assert trans.plural(0) == 1
     assert trans.plural(1) == 0
     assert trans.plural(2) == 1

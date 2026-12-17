@@ -107,7 +107,7 @@ async def unflatten_mapping_form_data(request: Request) -> Mapping[str, Any]:
 
     ret = unflatten_struct(
         form_data_decode_list, {}, csrf_token_name=registry.settings.csrf_token_name
-    )  # type: ignore
+    )
     return ret  # type: ignore
 
 

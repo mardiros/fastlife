@@ -37,11 +37,7 @@ class SecretStrBuilder(BaseWidgetBuilder[SecretStr]):
             removable=removable,
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=(
-                field.json_schema_extra.get("aria_label")  # type:ignore
-                if field and field.json_schema_extra
-                else None
-            ),
+            aria_label=self.get_aria_label(field),
             token=self.factory.token,
             error=form_errors.get(field_name),
             new_password="new-password" in field.metadata if field else False,

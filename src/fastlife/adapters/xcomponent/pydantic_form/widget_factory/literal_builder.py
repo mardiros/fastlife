@@ -31,7 +31,7 @@ class LiteralBuilder(BaseWidgetBuilder[AnyLiteral]):
         removable: bool,
     ) -> HiddenWidget | DropDownWidget:
         """Build the widget."""
-        choices: list[str] = field_type.__args__  # type: ignore
+        choices: list[str] = field_type.__args__
         if len(choices) == 1:
             return HiddenWidget(
                 name=field_name,
@@ -40,15 +40,11 @@ class LiteralBuilder(BaseWidgetBuilder[AnyLiteral]):
             )
         return DropDownWidget(
             name=field_name,
-            options=choices,  # type: ignore
+            options=choices,
             removable=removable,
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=(
-                field.json_schema_extra.get("aria_label")  # type:ignore
-                if field and field.json_schema_extra
-                else None
-            ),
+            aria_label=self.get_aria_label(field),
             token=self.factory.token,
             value=str(value),
             error=form_errors.get(field_name),

@@ -37,7 +37,7 @@ def get_title_from_discriminator(discriminant: str, unionfield: FieldInfo) -> st
     # and we may have not
     assert unionfield.annotation
     child_name = discriminant
-    for child_typ in unionfield.annotation.__args__:
+    for child_typ in getattr(unionfield.annotation, "__args__", []):
         title = get_title(child_typ)
         if get_origin(child_typ) is Annotated:
             child_typ = get_args(child_typ)[0]
@@ -53,7 +53,7 @@ def get_type_from_discriminator(discriminator: str | int, unionfield: FieldInfo)
     # we assume we have unionfield.discriminator here,
     # and we may have not
     assert unionfield.annotation
-    for child_typ in unionfield.annotation.__args__:
+    for child_typ in getattr(unionfield.annotation, "__args__", []):
         if get_origin(child_typ) is Annotated:
             child_typ = get_args(child_typ)[0]
         if (
@@ -78,7 +78,7 @@ def get_child_widget(
         assert field and field.annotation and isinstance(field.discriminator, str)
         DynamicModel = create_model("DynamicModel", value=(field.annotation, field))
         try:
-            submod = DynamicModel(value=value)
+            submod = DynamicModel(value=value)  # type: ignore
             discriminant = getattr(submod.value, field.discriminator)  # type: ignore
             dicriminated_type = type(submod.value)  # type: ignore
             value = submod.value.model_dump()  # type: ignore
@@ -100,7 +100,7 @@ def get_child_widget(
                 field=FieldInfo(
                     title=get_title_from_discriminator(discriminant, field)
                 ),
-                value=value,  # type: ignore
+                value=value,
                 form_errors=form_errors,
                 removable=False,
             )
@@ -127,7 +127,7 @@ class UnionBuilder(BaseWidgetBuilder[Any]):
         """Build the widget."""
         types: dict[type[Any], str] = {}
         # required = True
-        for typ in field_type.__args__:  # type: ignore
+        for typ in field_type.__args__:
             if typ is NoneType:
                 # required = False
                 continue
@@ -171,11 +171,7 @@ class UnionBuilder(BaseWidgetBuilder[Any]):
             children_types={v: k for k, v in types.items()},
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=(
-                field.json_schema_extra.get("aria_label")  # type:ignore
-                if field and field.json_schema_extra
-                else None
-            ),
+            aria_label=self.get_aria_label(field),
             token=self.factory.token,
             removable=removable,
             error=form_errors.get(field_name),

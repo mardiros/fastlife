@@ -10,8 +10,8 @@ from fastlife.domain.model.asgi import ASGIApp
 from fastlife.settings import Settings
 from fastlife.testing.testclient import WebResponse, WebTestClient
 
-CookieTypes = httpx2._types.CookieTypes  # type: ignore
-Cookies = httpx2._models.Cookies  # type: ignore
+CookieTypes = httpx2._types.CookieTypes
+Cookies = httpx2._models.Cookies
 
 
 @pytest.fixture()

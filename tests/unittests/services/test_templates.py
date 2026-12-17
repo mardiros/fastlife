@@ -11,7 +11,7 @@ from fastlife.service.templates import (
 from tests.unittests.conftest import pytest
 
 
-class DummyTemplateRendererFactory(AbstractTemplateRendererFactory):  # type: ignore
+class DummyTemplateRendererFactory(AbstractTemplateRendererFactory):
     def __call__(self, request: Request) -> AbstractTemplateRenderer[Any]:
         raise NotImplementedError
 

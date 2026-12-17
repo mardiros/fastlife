@@ -22,7 +22,7 @@ from fastlife.shared_utils.infer import get_runtime_type
 if TYPE_CHECKING:
     from fastlife.service.templates import AbstractTemplateRenderer
 
-from .base import BaseWidgetBuilder
+from .base import BaseWidgetBuilder, get_aria_label
 from .bool_builder import BoolBuilder
 from .emailstr_builder import EmailStrBuilder
 from .enum_builder import EnumBuilder
@@ -175,13 +175,9 @@ class WidgetFactory:
                         name=name,
                         value=value,
                         removable=removable,
-                        title=field.title or "" if field else "",
-                        hint=field.description if field else None,
-                        aria_label=(
-                            field.json_schema_extra.get("aria_label")  # type:ignore
-                            if field and field.json_schema_extra
-                            else None
-                        ),
+                        title=field.title or "",
+                        hint=field.description,
+                        aria_label=get_aria_label(field),
                         token=self.token,
                         error=form_errors.get(name),
                         **widget.kwargs,

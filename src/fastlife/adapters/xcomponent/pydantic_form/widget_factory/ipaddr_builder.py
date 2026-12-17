@@ -19,7 +19,8 @@ class IpAddrBuilder(BaseWidgetBuilder[IPvAnyAddress]):
 
     def accept(self, typ: type[Any], origin: type[Any] | None) -> bool:
         """True for boolean."""
-        return issubclass(typ, IPvAnyAddress)
+        # IPvAnyAddress is a TYPE_CHECKING special type
+        return issubclass(typ, IPvAnyAddress)  # type: ignore
 
     def build(
         self,
@@ -27,7 +28,7 @@ class IpAddrBuilder(BaseWidgetBuilder[IPvAnyAddress]):
         field_name: str,
         field_type: type[Any],
         field: FieldInfo | None,
-        value: IPvAnyAddress | None,
+        value: IPvAnyAddress | None,  # type: ignore
         form_errors: Mapping[str, Any],
         removable: bool,
     ) -> IpAddressWidget:
@@ -37,11 +38,7 @@ class IpAddrBuilder(BaseWidgetBuilder[IPvAnyAddress]):
             removable=removable,
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=(
-                field.json_schema_extra.get("aria_label")  # type:ignore
-                if field and field.json_schema_extra
-                else None
-            ),
+            aria_label=self.get_aria_label(field),
             token=self.factory.token,
             value=value or None,
             error=form_errors.get(field_name),

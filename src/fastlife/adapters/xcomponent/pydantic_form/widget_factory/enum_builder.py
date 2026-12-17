@@ -2,7 +2,7 @@
 
 from collections.abc import Mapping
 from enum import Enum
-from typing import Any
+from typing import Any, cast
 
 from pydantic.fields import FieldInfo
 
@@ -31,10 +31,7 @@ class EnumBuilder(BaseWidgetBuilder[Enum]):
         removable: bool,
     ) -> Widget[Enum]:
         """Build the widget."""
-        options = [
-            (str(item.value), str(item.value))  # type: ignore
-            for item in field_type  # type: ignore
-        ]
+        options = [(str(item.value), str(item.value)) for item in field_type]
         if isinstance(value, str):
             # if the form was invalid, we rebuild the enum with a model
             # that has not been validate, so we rebuild the type here.
@@ -43,18 +40,17 @@ class EnumBuilder(BaseWidgetBuilder[Enum]):
             except ValueError:
                 # we are neither supposed to failed nor responsible to report the error
                 value = None
-        return DropDownWidget(
-            name=field_name,
-            options=options,  # type: ignore
-            removable=removable,
-            title=field.title or "" if field else "",
-            hint=field.description if field else None,
-            aria_label=(
-                field.json_schema_extra.get("aria_label")  # type:ignore
-                if field and field.json_schema_extra
-                else None
+        return cast(
+            Widget[Enum],
+            DropDownWidget(
+                name=field_name,
+                options=options,
+                removable=removable,
+                title=field.title or "" if field else "",
+                hint=field.description if field else None,
+                aria_label=self.get_aria_label(field),
+                token=self.factory.token,
+                value=str(value.value) if value else "",
+                error=form_errors.get(field_name),
             ),
-            token=self.factory.token,
-            value=str(value.value) if value else "",
-            error=form_errors.get(field_name),
         )

@@ -1,4 +1,4 @@
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from typing import Annotated, Any
 
@@ -37,7 +37,7 @@ class MyRegistry(GenericRegistry[MySettings]):
         self.uow = resolve(settings.uow)(settings)
 
     @asynccontextmanager
-    async def lifespan(self, app: FastAPI) -> AsyncIterator[Any]:
+    async def lifespan(self, app: FastAPI) -> AsyncGenerator[Any]:
         MyRegistry.running = True
         async with super().lifespan(app) as x:
             yield x

@@ -101,7 +101,7 @@ def x_component(
     def decorator(wrapped: Component) -> Component:
         def callback(registry: RegistryHub) -> None:
             registry.fastlife.register_xcomponent(
-                name or wrapped.__name__,
+                name or wrapped.__name__,  # type: ignore
                 wrapped,
                 namespace=namespace,
             )
@@ -128,7 +128,8 @@ def x_function(name: str | None = None) -> Callable[[Function], Function]:
     def decorator(wrapped: Function) -> Function:
         def callback(registry: RegistryHub) -> None:
             registry.fastlife.register_xfunction(
-                function_name or wrapped.__name__, wrapped
+                function_name or wrapped.__name__,  # type: ignore
+                wrapped,
             )
 
         th_attach(wrapped, callback)

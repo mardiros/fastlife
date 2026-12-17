@@ -17,8 +17,8 @@ from fastlife.testing.dom import Element
 from fastlife.testing.form import WebForm
 from fastlife.testing.session import Session
 
-CookieTypes = httpx2._types.CookieTypes  # type: ignore
-Cookies = httpx2._models.Cookies  # type: ignore
+CookieTypes = httpx2._types.CookieTypes
+Cookies = httpx2._models.Cookies
 
 
 class WebResponse:

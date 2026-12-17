@@ -42,11 +42,11 @@ def flatten_error(
                 # safety break that should not happen
                 break  # coverage: ignore
             if isinstance(part, str):
-                assert isclass(typ) and issubclass(typ, BaseModel)  # type: ignore
+                assert isclass(typ) and issubclass(typ, BaseModel)
                 field = typ.model_fields[part]
                 assert field.annotation
                 # filed.annotation is a TypeForm[T] and its experimental until python 3.15
-                typ = get_runtime_type(field.annotation)  # type: ignore
+                typ = get_runtime_type(field.annotation)
                 type_origin = get_origin(typ)
                 if type_origin:
                     if is_union(typ):

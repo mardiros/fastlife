@@ -7,7 +7,7 @@ from typing import Any
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.schedulers.base import BaseScheduler
-from apscheduler.util import _Undefined as Undefined  # type: ignore
+from apscheduler.util import _Undefined as Undefined
 from apscheduler.util import undefined
 
 from fastlife.service.job import AbstractJobScheduler, JobHandler, JobSchedulerTrigger
@@ -60,7 +60,7 @@ class JobScheduler(AbstractJobScheduler[TRegistry]):
         :param replace_existing: `True` to replace an existing job with the same `id`
             (but retain the number of runs from the existing one)
         """
-        self.scheduler.add_job(  # type: ignore
+        self.scheduler.add_job(
             job,
             kwargs={"registry": self.registry},
             trigger=trigger,

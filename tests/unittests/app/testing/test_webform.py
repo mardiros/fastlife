@@ -75,7 +75,7 @@ def test_set_input_value(webform: WebForm):
     webform.set("firstname", "bob")
     webform.set("lastname", "marley")
     webform.set("colors", "blue")
-    assert webform.data == MultiDict(  # type: ignore
+    assert webform.data == MultiDict(
         [
             ("firstname", "bob"),
             ("lastname", "marley"),
@@ -121,7 +121,7 @@ def test_repr(webform: WebForm):
 def test_set_radio(webform: WebForm):
     webform.set("colors", "red")
     webform.set("colors", "blue")
-    assert webform.data == MultiDict([("colors", "blue")])  # type: ignore
+    assert webform.data == MultiDict([("colors", "blue")])
 
 
 @pytest.mark.parametrize(
@@ -161,7 +161,7 @@ def test_set_radio_raise(webform: WebForm):
 )
 def test_unset_input_value(webform: WebForm):
     webform.unset("colors", "green")
-    assert webform.data == MultiDict(  # type: ignore
+    assert webform.data == MultiDict(
         [
             ("colors", "red"),
         ]

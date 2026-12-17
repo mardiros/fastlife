@@ -1,6 +1,6 @@
 """Application registry."""
 
-from collections.abc import AsyncIterator, Mapping
+from collections.abc import AsyncGenerator, Mapping
 from contextlib import asynccontextmanager
 from typing import TYPE_CHECKING, Any, Generic, TypeVar
 
@@ -59,13 +59,13 @@ class GenericRegistry(Generic[TSettings]):
     ) -> "AbstractTemplateRendererFactory[Any]":
         for cls in template.__class__.__mro__:
             if cls in self.renderers:
-                return self.renderers[cls]
+                return self.renderers[cls]  # type: ignore
         raise RuntimeError(
             f"No renderer registered for template {template.__class__.__qualname__}"
         )
 
     @asynccontextmanager
-    async def lifespan(self, app: FastAPI) -> AsyncIterator[Any]:
+    async def lifespan(self, app: FastAPI) -> AsyncGenerator[Any]:
         """
         The [lifespan](https://asgi.readthedocs.io/en/latest/specs/lifespan.html)
         is used to start the job scheduler.

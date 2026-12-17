@@ -7,9 +7,8 @@ from collections.abc import Sequence
 from pydantic import Field, field_validator
 from typing_extensions import TypedDict
 
+from fastlife.adapters.xcomponent.pydantic_form.widget_factory.base import Widget
 from fastlife.adapters.xcomponent.registry import PYDANTICFORM_CATALOG_NS, x_component
-
-from .base import Widget
 
 OptionItem = str | int
 

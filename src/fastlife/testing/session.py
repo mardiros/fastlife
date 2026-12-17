@@ -11,8 +11,8 @@ if TYPE_CHECKING:
     from .testclient import WebTestClient  # coverage: ignore
 
 
-CookieTypes = httpx._types.CookieTypes  # type: ignore
-Cookies = httpx._models.Cookies  # type: ignore
+CookieTypes = httpx._types.CookieTypes
+Cookies = httpx._models.Cookies
 
 
 class Session(dict[str, Any]):

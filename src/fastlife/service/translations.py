@@ -25,7 +25,7 @@ class TranslatableString(str):
 
     def __new__(cls, msgid: str, domain: str) -> "TranslatableString":
         self = str.__new__(cls, msgid)
-        self.domain = domain  # type: ignore
+        self.domain = domain
         return self
 
 
@@ -119,7 +119,7 @@ class Localizer:
 
     def gettext(self, message: str, /, **mapping: Any) -> str:
         if isinstance(message, TranslatableString):
-            ret = self.translations[message.domain].gettext(message)  # type: ignore
+            ret = self.translations[message.domain].gettext(message)
         else:
             ret = self.global_translations.gettext(message)
         if mapping:
