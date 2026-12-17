@@ -152,7 +152,7 @@ def test_html_form(client: WebTestClient):
             content="<html><body><form><input name='foo'></form></body></html>",
         ),
     )
-    assert wr.form._formdata == {"foo": ""}  # type: ignore
+    assert wr.form._formdata == {"foo": ""}
 
 
 @pytest.mark.parametrize(

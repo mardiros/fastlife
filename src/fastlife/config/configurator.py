@@ -365,7 +365,8 @@ class GenericConfigurator(Generic[TRegistry]):
         return self
 
     def set_job_scheduler(
-        self, scheduler: "type[AbstractJobScheduler[TRegistry]]"
+        self,
+        scheduler: "type[AbstractJobScheduler[TRegistry]]",  # type: ignore
     ) -> Self:
         """
         Install the job scheduler.
@@ -437,7 +438,8 @@ class GenericConfigurator(Generic[TRegistry]):
         return self
 
     def set_api_security_policy(
-        self, security_policy: "type[AbstractSecurityPolicy[TRegistry, Any, Any]]"
+        self,
+        security_policy: "type[AbstractSecurityPolicy[TRegistry, Any, Any]]",  # type: ignore
     ) -> Self:
         """
         Set a security policy for the application.
@@ -458,7 +460,8 @@ class GenericConfigurator(Generic[TRegistry]):
         return self
 
     def set_security_policy(
-        self, security_policy: "type[AbstractSecurityPolicy[TRegistry, Any, Any]]"
+        self,
+        security_policy: "type[AbstractSecurityPolicy[TRegistry, Any, Any]]",  # type: ignore
     ) -> Self:
         """
         Set a security policy for the application.

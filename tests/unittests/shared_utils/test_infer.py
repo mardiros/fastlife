@@ -103,7 +103,7 @@ class Lizard(BaseModel):
         pytest.param(
             "dog",
             "pet_type",
-            Annotated[Cat, gettext("The Cat")] | Annotated[Dog, gettext("The Dog")],  # type: ignore
+            Annotated[Cat, gettext("The Cat")] | Annotated[Dog, gettext("The Dog")],
             Dog,
             id="not found",
         ),

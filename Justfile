@@ -118,11 +118,12 @@ showopenapi:
     uv run pytest -m "openapi" --headed --browser chromium  -sxv tests/functionals/
 
 typecheck:
-    uv run mypy src/ tests/
+    uv run ty check src/ tests/
 
 fmt:
     uv run ruff check --fix .
-    uv run ruff format src tests
+    uv run ruff format src/ tests/
+    uv run ty check --fix src/ tests/
 
 black: fmt
     echo "$(tput setaf 3)Warning: Use 'just fmt' instead$(tput setaf 7)"

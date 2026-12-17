@@ -1,7 +1,7 @@
 """Handle simple types (str, int, float, ...)."""
 
 from collections.abc import Mapping
-from typing import Any
+from typing import Any, cast
 from uuid import UUID
 
 from pydantic.fields import FieldInfo
@@ -31,17 +31,19 @@ class UuidBuilder(BaseWidgetBuilder[UUID]):
         removable: bool,
     ) -> Widget[UUID]:
         """Build the widget."""
-        return HiddenWidget(
-            name=field_name,
-            title=field.title or "" if field else "",
-            hint=field.description if field else None,
-            aria_label=(
-                field.json_schema_extra.get("aria_label")  # type:ignore
-                if field and field.json_schema_extra
-                else None
+        aria_label = None
+        if field and field.json_schema_extra and not callable(field.json_schema_extra):
+            aria_label = str(field.json_schema_extra.get("aria_label"))
+        return cast(
+            Widget[UUID],
+            HiddenWidget(
+                name=field_name,
+                title=field.title or "" if field else "",
+                hint=field.description if field else None,
+                aria_label=aria_label,
+                removable=removable,
+                token=self.factory.token,
+                value=str(value) if value else "",
+                error=form_errors.get(field_name),
             ),
-            removable=removable,
-            token=self.factory.token,
-            value=str(value) if value else "",
-            error=form_errors.get(field_name),
         )

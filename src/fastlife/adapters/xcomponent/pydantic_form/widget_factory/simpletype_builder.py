@@ -1,8 +1,11 @@
 """Handle simple types (str, int, float, ...)."""
 
 from collections.abc import Mapping
+from decimal import Decimal
 from typing import Any
+from uuid import UUID
 
+from pydantic import EmailStr
 from pydantic.fields import FieldInfo
 
 from fastlife.adapters.xcomponent.pydantic_form.widget_factory.base import (
@@ -18,7 +21,18 @@ class SimpleTypeBuilder(BaseWidgetBuilder[Builtins]):
 
     def accept(self, typ: type[Any], origin: type[Any] | None) -> bool:
         """True for simple types: int, str, float, Decimal."""
-        return issubclass(typ, Builtins)
+        return issubclass(
+            typ,
+            (  # type: ignore
+                str,
+                int,
+                str,
+                float,
+                Decimal,
+                UUID,
+                EmailStr,  # emailstr is a special type depending of TYPE_CHECKING
+            ),
+        )
 
     def build(
         self,
@@ -31,16 +45,15 @@ class SimpleTypeBuilder(BaseWidgetBuilder[Builtins]):
         removable: bool,
     ) -> Widget[Builtins]:
         """Build the widget."""
+        aria_label = None
+        if field and field.json_schema_extra and not callable(field.json_schema_extra):
+            aria_label = str(field.json_schema_extra.get("aria_label"))
         return TextWidget(
             name=field_name,
             placeholder=str(field.examples[0]) if field and field.examples else None,
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=(
-                field.json_schema_extra.get("aria_label")  # type:ignore
-                if field and field.json_schema_extra
-                else None
-            ),
+            aria_label=aria_label,
             removable=removable,
             token=self.factory.token,
             value=str(value) if value else "",

@@ -117,9 +117,7 @@ async def test_global_vars(conf: Configurator, dummy_request_param: Any):
     conf.add_renderer_global("sync_nfo", get_synchronous_info)
     conf.add_renderer_global("authenticated_user", authenticated_user)
 
-    rglobals: Any = await conf._build_renderer_globals(  # type: ignore
-        dummy_request_param
-    )
+    rglobals: Any = await conf._build_renderer_globals(dummy_request_param)
     lczr = dummy_request_param.registry.localizer(dummy_request_param)
     assert rglobals == {
         "foo": "bar",
@@ -138,10 +136,8 @@ async def test_global_vars(conf: Configurator, dummy_request_param: Any):
         "request": dummy_request_param,
     }
 
-    dummy_request_param.app.router = conf._current_router  # type: ignore
-    rglobals: Any = await conf._build_renderer_globals(  # type: ignore
-        dummy_request_param
-    )
+    dummy_request_param.app.router = conf._current_router
+    rglobals: Any = await conf._build_renderer_globals(dummy_request_param)
     assert rglobals == {
         "foo": "bar",
         "synchronous_hook": get_synchronous_hook,

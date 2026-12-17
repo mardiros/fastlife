@@ -171,17 +171,19 @@ class WidgetFactory:
         if field and field.metadata:
             for widget in field.metadata:
                 if isinstance(widget, CustomWidget):
+                    aria_label = None
+                    if field.json_schema_extra and not callable(
+                        field.json_schema_extra
+                    ):
+                        aria_label = str(field.json_schema_extra.get("aria_label"))
+
                     ret: Widget[Any] = widget.typ(
                         name=name,
                         value=value,
                         removable=removable,
-                        title=field.title or "" if field else "",
-                        hint=field.description if field else None,
-                        aria_label=(
-                            field.json_schema_extra.get("aria_label")  # type:ignore
-                            if field and field.json_schema_extra
-                            else None
-                        ),
+                        title=field.title or "",
+                        hint=field.description,
+                        aria_label=aria_label,
                         token=self.token,
                         error=form_errors.get(name),
                         **widget.kwargs,

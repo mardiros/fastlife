@@ -42,7 +42,7 @@ def test_show_widget_base_model(client: WebTestClient):
     # assert select.attrs["name"] == "phone.type"
     # children = [
     #     (
-    #         str(opt.attrs["value"]),  # type: ignore
+    #         str(opt.attrs["value"]),
     #         opt.text,
     #     )
     #     for opt in select.find_all("option")

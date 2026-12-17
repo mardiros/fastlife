@@ -30,11 +30,11 @@ class SequenceBuilder(BaseWidgetBuilder[Sequence[Any]]):
         removable: bool,
     ) -> Widget[Sequence[Any]]:
         """Build the widget."""
-        typ = field_type.__args__[0]  # type: ignore
+        typ = field_type.__args__[0]
         value = value or []
         items: Sequence[Any] = [
             self.factory.build(
-                typ,  # type: ignore
+                typ,
                 name=f"{field_name}.{idx}",
                 value=v,
                 field=field,
@@ -43,17 +43,16 @@ class SequenceBuilder(BaseWidgetBuilder[Sequence[Any]]):
             )
             for idx, v in enumerate(value)
         ]
+        aria_label = None
+        if field and field.json_schema_extra and not callable(field.json_schema_extra):
+            aria_label = str(field.json_schema_extra.get("aria_label"))
         return SequenceWidget[Any](
             name=field_name,
             title=field.title or "" if field else "",
             hint=field.description if field else None,
-            aria_label=(
-                field.json_schema_extra.get("aria_label")  # type:ignore
-                if field and field.json_schema_extra
-                else None
-            ),
+            aria_label=aria_label,
             value=items,
-            item_type=typ,  # type: ignore
+            item_type=typ,
             token=self.factory.token,
             removable=removable,
             error=form_errors.get(field_name),

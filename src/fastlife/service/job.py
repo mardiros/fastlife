@@ -15,7 +15,7 @@ from datetime import datetime
 from typing import Any, Generic, Literal, TypeAlias
 
 from apscheduler.triggers.base import BaseTrigger
-from apscheduler.util import _Undefined as Undefined  # type: ignore
+from apscheduler.util import _Undefined as Undefined
 from apscheduler.util import undefined
 
 from fastlife.service.registry import TRegistry

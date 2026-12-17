@@ -81,7 +81,7 @@ def dummy_request_param(
     scope.update(req_params)
     req = GenericRequest[Any, Any, MyRegistry](dummy_registry, FastApiRequest(scope))
     if body:
-        req._body = body.encode("utf-8")  # type: ignore
+        req._body = body.encode("utf-8")
     return req
 
 

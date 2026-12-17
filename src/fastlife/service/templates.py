@@ -124,7 +124,7 @@ class AbstractTemplateRendererFactory(abc.ABC, Generic[TInlineTemplate]):
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
         for base in cls.__orig_bases__:  # type: ignore
-            if get_origin(base) is AbstractTemplateRendererFactory:  # type: ignore
+            if get_origin(base) is AbstractTemplateRendererFactory:
                 (cls.template_type,) = get_args(base)
 
     @abc.abstractmethod

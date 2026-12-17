@@ -101,7 +101,7 @@ def test_field_error():
         pytest.param(
             {},
             False,
-            {  # type: ignore
+            {
                 "p": {
                     "aliases": [],
                     "groups": [],
@@ -119,7 +119,7 @@ def test_field_error():
         pytest.param(
             {"p": {"username": "Bob"}},
             False,
-            {  # type: ignore
+            {
                 "p": {
                     "username": "Bob",
                     "aliases": [],
@@ -143,7 +143,7 @@ def test_field_error():
                 }
             },
             True,
-            {  # type: ignore
+            {
                 "p": {
                     "username": "Bob",
                     "password": SecretStr("secret123"),
@@ -170,7 +170,7 @@ def test_field_error():
                 }
             },
             True,
-            {  # type: ignore
+            {
                 "p": {
                     "username": "Bob",
                     "password": SecretStr("secret123"),

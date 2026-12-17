@@ -791,7 +791,7 @@ def test_render_parametrized_custom_widget(
     model = FormModel[DummyCustomized].default("x", DummyCustomized)
     model.edit(cust)
     form = DummyForm(
-        model=model,  # type: ignore
+        model=model,
         token="tkt",
     )
 
@@ -810,7 +810,7 @@ def test_render_intenum(
     model = FormModel[DummyIntEnum].default("x", DummyIntEnum)
     model.edit(intenum)
     form = DummyForm(
-        model=model,  # type: ignore
+        model=model,
         token="tkt",
     )
 
@@ -829,7 +829,7 @@ def test_render_date(
     model = FormModel[DummyDate].default("x", DummyDate)
     model.edit(fieldset)
     form = DummyForm(
-        model=model,  # type: ignore
+        model=model,
         token="tkt",
     )
 
@@ -850,7 +850,7 @@ def test_render_datetime(
     model = FormModel[DummyDateTime].default("x", DummyDateTime)
     model.edit(fieldset)
     form = DummyForm(
-        model=model,  # type: ignore
+        model=model,
         token="tkt",
     )
 

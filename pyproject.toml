@@ -30,7 +30,7 @@ dependencies = [
   "pydantic >=2.14.0,<3",
   "pydantic-settings >=2.0.3,<3",
   "python-multipart >=0.0.13,<1",
-  "tamahagane>=1,<2",
+  "tamahagane >=1,<2",
   "typer >=0.21.1,<0.22.0",
   "xcomponent >=0.14.0,<1",
 ]
@@ -64,7 +64,6 @@ dev = [
   "hypercorn >=0.14.4,<0.15",
   "jinjax >=0.48,<0.49",
   "lastuuid>=0.2.2",
-  "mypy >=1.4.0,<2",
   "playwright ==1.65.2",
   "pytailwindcss >=0.2.0,<0.3",
   "pytest >=8.2.0,<9",
@@ -73,6 +72,7 @@ dev = [
   "pytest-playwright-asyncio >=0.7.0,<0.8",
   "sphinx >=7.0.1,<8",
   "tursu >=1,<2",
+  "ty >=1.4.0,<2",
   "types-beautifulsoup4 >=4.12.0.6,<5",
   "uvicorn >=0.34.0,<1.0",
 ]
@@ -92,27 +92,6 @@ default-groups = []
 [tool.pdm.build]
 includes = ["src", "CHANGELOG.md"]
 excludes = ["tests"]
-
-[tool.pyright]
-include = ["src"]
-typeCheckingMode = "strict"
-reportMissingTypeStubs = false
-venvPath = ".venv"
-
-[[tool.mypy.overrides]]
-module = "fastlife.*"
-disallow_any_generics = true
-disallow_untyped_defs = true
-
-[[tool.mypy.overrides]]
-module = [
-  "docutils",
-  "apscheduler.schedulers.asyncio",
-  "apscheduler.schedulers.base",
-  "apscheduler.triggers.base",
-  "apscheduler.util",
-]
-ignore_missing_imports = true
 
 [tool.ruff]
 line-length = 88

@@ -443,7 +443,7 @@ def test_render_custom(
             DropDownWidget(
                 name="foo",
                 title="Foo",
-                options=["A"],  # type: ignore
+                options=["A"],
                 token="x",
                 error="It did not work",
             ),

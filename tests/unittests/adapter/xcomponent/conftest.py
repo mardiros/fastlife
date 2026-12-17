@@ -53,7 +53,7 @@ def x_renderer(settings: Settings, catalogs: NSCatalog):
 async def renderer(
     conf: Configurator, x_renderer: XRendererFactory, dummy_request: Request
 ) -> AbstractTemplateRenderer[XTemplate]:
-    globs = await conf._build_renderer_globals(dummy_request)  # type: ignore
+    globs = await conf._build_renderer_globals(dummy_request)
     ret = x_renderer(dummy_request)
     ret.globals.update(globs)
     conf.include("fastlife.adapters.xcomponent")
