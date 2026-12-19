@@ -1,5 +1,7 @@
 """Handle boolean values."""
 
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import Any
 
@@ -28,7 +30,7 @@ class IpAddrBuilder(BaseWidgetBuilder[IPvAnyAddress]):
         field_name: str,
         field_type: type[Any],
         field: FieldInfo | None,
-        value: IPvAnyAddress | None,  # type: ignore
+        value: IPvAnyAddress | None,
         form_errors: Mapping[str, Any],
         removable: bool,
     ) -> IpAddressWidget:

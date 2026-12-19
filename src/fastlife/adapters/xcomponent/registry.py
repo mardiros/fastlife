@@ -1,3 +1,4 @@
+import builtins
 from collections import defaultdict
 from collections.abc import Callable
 
@@ -56,6 +57,47 @@ class XComponentRegistry:
             # we don't backref the builtins components to other namespace
             builtin_catalog.component(name, use=catalogs)(component)
         catalogs[BUILTINS_CATALOG_NS] = builtin_catalog
+
+        for name in (
+            "abs",
+            "all",
+            "any",
+            "ascii",
+            "bin",
+            "bool",
+            "chr",
+            "dir",
+            "divmod",
+            "enumerate",
+            "filter",
+            "float",
+            "hash",
+            "hex",
+            "id",
+            "int",
+            "iter",
+            "len",
+            "list",
+            "map",
+            "max",
+            "min",
+            "next",
+            "oct",
+            "ord",
+            "pow",
+            "range",
+            "repr",
+            "reversed",
+            "round",
+            "slice",
+            "sorted",
+            "str",
+            "sum",
+            "type",
+            "vars",
+            "zip",
+        ):
+            self.functions[name] = getattr(builtins, name)
 
         for name, function in self.functions.items():
             builtin_catalog.function(name)(function)
