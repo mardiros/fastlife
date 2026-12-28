@@ -1,3 +1,7 @@
+## 0.47.1  - Released on 2026-12-28
+* Freeze XComponent dependency. The 0.16 version is not compatible with the current version.
+  The next version of fastlife will be a major changes with api breaks to support this version.
+
 ## 0.47.0  - Released on 2026-12-12
 * Breaking Changes: xcomponent syntax has changed. if and for statement
 construction use parenthesis and block of markup can be enclosed directly
