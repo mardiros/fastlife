@@ -34,13 +34,13 @@ class XTemplateRenderer(AbstractTemplateRenderer[XTemplate]):
 
     request: Request
     """Associated request that needs a response."""
-    ns_catalog: dict[str, Catalog]
+    catalog: Catalog
 
     def __init__(
-        self, globals: dict[str, Any], request: Request, ns_catalog: dict[str, Catalog]
+        self, globals: dict[str, Any], request: Request, catalog: Catalog
     ) -> None:
         self.request = request
-        self.ns_catalog = ns_catalog
+        self.catalog = catalog
         self.globals: dict[str, Any] = {**globals}
         self.globals["pydantic_form"] = self.pydantic_form
 
@@ -104,8 +104,9 @@ class XTemplateRenderer(AbstractTemplateRenderer[XTemplate]):
             k: getattr(template, k) for k in template.__class__.model_fields.keys()
         }
         try:
-            ret = self.ns_catalog[template.namespace].render(
+            ret = self.catalog.render(
                 template.template,
+                namespace=template.namespace,
                 globals=self.globals,
                 **params,
             )
@@ -122,9 +123,9 @@ class XRendererFactory(AbstractTemplateRendererFactory[XTemplate]):
     The template render factory.
     """
 
-    def __init__(self, settings: "Settings", ns_catalog: dict[str, Catalog]) -> None:
+    def __init__(self, settings: "Settings", catalog: Catalog) -> None:
         self.globals = resolve(settings.xcomponent_global_catalog_class)().model_dump()
-        self.ns_catalog = ns_catalog
+        self.catalog = catalog
 
     def __call__(self, request: Request) -> AbstractTemplateRenderer[XTemplate]:
         """
@@ -137,7 +138,7 @@ class XRendererFactory(AbstractTemplateRendererFactory[XTemplate]):
         return XTemplateRenderer(
             globals=self.globals,
             request=request,
-            ns_catalog=self.ns_catalog,
+            catalog=self.catalog,
         )
 
 
@@ -150,6 +151,6 @@ def includeme(conf: Configurator) -> None:
     conf.add_renderer(
         XRendererFactory(
             conf.registry.settings,
-            conf.build_catalogs(),
+            conf.build_catalog(),
         ),
     )

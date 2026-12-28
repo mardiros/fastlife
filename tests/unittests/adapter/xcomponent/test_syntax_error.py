@@ -22,4 +22,4 @@ def test_render_template(renderer: XTemplateRenderer):
         1 | </>
           |  ^---
           |
-          = expected tag_name""")
+          = expected ident""")

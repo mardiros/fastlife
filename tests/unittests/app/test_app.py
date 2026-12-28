@@ -9,7 +9,7 @@ from tests.fastlife_app.service.uow import AbstractUnitOfWork
 
 def test_http_call(client: WebTestClient):
     resp = client.get("/")
-    assert resp.html.h1.text == "Hello World!"
+    assert resp.html.h1.text == "Hello World!", resp.text
     assert "person.nick" in resp.form
     assert "csrf_token" in resp.form
     resp.form.set("person.nick", "Bob")

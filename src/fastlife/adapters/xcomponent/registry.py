@@ -1,4 +1,3 @@
-import builtins
 from collections import defaultdict
 from collections.abc import Callable
 
@@ -7,14 +6,8 @@ from xcomponent.service.catalog import Component, Function
 
 from fastlife.adapters.tamahagane import RegistryHub, th_attach
 
-DEFAULT_CATALOG_NS = "app"
 BUILTINS_CATALOG_NS = "builtins"
 PYDANTICFORM_CATALOG_NS = "pydantic_form"
-
-NSCatalog = dict[str, Catalog]
-
-CatalogDict = dict[str, Component]
-NSCatalogDict = dict[str, CatalogDict]
 
 
 class XComponentRegistry:
@@ -25,14 +18,13 @@ class XComponentRegistry:
     tamahagane.
     """
 
-    components: NSCatalogDict
+    components: dict[str, dict[str, Component]]
 
-    functions: dict[str, Function]
+    functions: dict[str, dict[str, Function]]
 
     def __init__(self) -> None:
         self.components = defaultdict(dict)
-        self.components[DEFAULT_CATALOG_NS] = {}  # ensure the app namespace exists
-        self.functions = {}
+        self.functions = defaultdict(dict)
 
     def register_xcomponent(
         self,
@@ -44,88 +36,33 @@ class XComponentRegistry:
         """Register a xcomponent component to the application template engine."""
         self.components[namespace][name] = component
 
-    def register_xfunction(self, name: str, func: Function) -> None:
+    def register_xfunction(
+        self,
+        name: str,
+        func: Function,
+        *,
+        namespace: str,
+    ) -> None:
         """Register a xcomponent function to the application template engine."""
-        self.functions[name] = func
+        self.functions[namespace][name] = func
 
-    def build_catalogs(self) -> NSCatalog:
-        catalogs: NSCatalog = {ns: Catalog() for ns in self.components.keys()}
-
-        # we ensure we have a builtin catalog
-        builtin_catalog: Catalog = catalogs.get(BUILTINS_CATALOG_NS) or Catalog()
-        for name, component in self.components.get(BUILTINS_CATALOG_NS, {}).items():
-            # we don't backref the builtins components to other namespace
-            builtin_catalog.component(name, use=catalogs)(component)
-        catalogs[BUILTINS_CATALOG_NS] = builtin_catalog
-
-        for name in (
-            "abs",
-            "all",
-            "any",
-            "ascii",
-            "bin",
-            "bool",
-            "chr",
-            "dir",
-            "divmod",
-            "enumerate",
-            "filter",
-            "float",
-            "hash",
-            "hex",
-            "id",
-            "int",
-            "iter",
-            "len",
-            "list",
-            "map",
-            "max",
-            "min",
-            "next",
-            "oct",
-            "ord",
-            "pow",
-            "range",
-            "repr",
-            "reversed",
-            "round",
-            "slice",
-            "sorted",
-            "str",
-            "sum",
-            "type",
-            "vars",
-            "zip",
-        ):
-            self.functions[name] = getattr(builtins, name)
-
-        for name, function in self.functions.items():
-            builtin_catalog.function(name)(function)
-
+    def build_catalog(self) -> Catalog:
+        catalog = Catalog()
         for ns, components in self.components.items():
-            if ns == BUILTINS_CATALOG_NS:  # the default ns is process first and appart.
-                continue
-
-            ctlg = catalogs[ns]
-
-            # we copy all the builtins components to all namespaces
-            for name, component in self.components.get(BUILTINS_CATALOG_NS, {}).items():
-                ctlg.component(name, use={})(component)
-
             for name, component in components.items():
-                ctlg.component(name, use=catalogs)(component)
+                catalog.component(name, namespace=ns)(component)
 
-            for name, function in self.functions.items():
-                ctlg.function(name)(function)
+        for ns, functions in self.functions.items():
+            for name, function in functions.items():
+                catalog.function(name, namespace=ns)(function)
 
-            catalogs[ns] = ctlg
-
-        return catalogs
+        return catalog
 
 
 def x_component(
-    namespace: str = DEFAULT_CATALOG_NS,
+    *,
     name: str | None = None,
+    namespace: str | None = None,
 ) -> Callable[[Component], Component]:
     """
     Register a component to the XComponent catalog for the application.
@@ -145,7 +82,7 @@ def x_component(
             registry.fastlife.register_xcomponent(
                 name or wrapped.__name__,  # type: ignore
                 wrapped,
-                namespace=namespace,
+                namespace=namespace or wrapped.__module__,
             )
 
         th_attach(wrapped, callback)
@@ -154,7 +91,11 @@ def x_component(
     return decorator
 
 
-def x_function(name: str | None = None) -> Callable[[Function], Function]:
+def x_function(
+    *,
+    name: str | None = None,
+    namespace: str | None = None,
+) -> Callable[[Function], Function]:
     """
     Register a component to the XComponent function for the application.
 
@@ -172,6 +113,7 @@ def x_function(name: str | None = None) -> Callable[[Function], Function]:
             registry.fastlife.register_xfunction(
                 function_name or wrapped.__name__,  # type: ignore
                 wrapped,
+                namespace=namespace or wrapped.__module__,
             )
 
         th_attach(wrapped, callback)

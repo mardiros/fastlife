@@ -12,9 +12,10 @@ from fastlife.domain.model.template import XTemplate
 from fastlife.shared_utils.resolver import resolve
 
 
-@x_component()
+@x_component(namespace="i18nform")
 def TestForm(model: BaseModel) -> str:
     return """
+    from layout import Layout;
     <Layout>
       <div class="max-w-(--breakpoint-lg) mx-auto px-5 bg-white min-h-sceen">
         <Form method="post">
@@ -27,6 +28,7 @@ def TestForm(model: BaseModel) -> str:
 
 
 class TestFormPage(XTemplate):
+    namespace = "i18nform"
     template = "<TestForm model={model} />"
     model: FormModel[Any]
 

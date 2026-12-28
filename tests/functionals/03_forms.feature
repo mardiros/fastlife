@@ -123,7 +123,6 @@ Feature: Pydantic Form Generation
       {"lazy dog","crazy cat"}
       """
 
-  @wip
   Scenario: Set[Enum] defaults
     Given anonymous user on "/form/enumsfielddefault"
     When the user clicks on the button "submit" with response info

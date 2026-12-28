@@ -26,7 +26,7 @@ def configurator() -> Configurator:
 
 @pytest.fixture(autouse=True, scope="session")
 def catalog(configurator: Configurator) -> Catalog:
-    return configurator.build_catalogs()["app"]
+    return configurator.build_catalog()
 
 
 @pytest.fixture()
@@ -60,7 +60,9 @@ def soup_rendered(
     globals: Mapping[str, str],
     catalog: Catalog,
 ) -> Iterator[bs4.PageElement]:
-    rendered = catalog.render(template_string.strip(), globals=globals)
+    rendered = catalog.render(
+        template_string.strip(), namespace="builtins", globals=globals
+    )
     rendered = re.sub(r">\s+<", "><", rendered).strip()
     soup = bs4.BeautifulSoup(rendered, "html.parser")
     try:

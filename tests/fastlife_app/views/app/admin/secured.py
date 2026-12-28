@@ -33,6 +33,7 @@ User = Annotated[UserAccount, Depends(authenticated_user)]
 
 class Secured(XTemplate):
     template = """
+    from layout import Layout;
     <Layout>
       <H1>Welcome back { globals.authenticated_user.username }!</H1>
       <A href="/admin/logout">logout</A>

@@ -10,7 +10,9 @@ from fastlife.adapters.xcomponent.registry import x_component
 
 @x_component()
 def I18nHello(yolo: str, apple_count: int, orange_count: int, banana_count: int) -> str:
-    return """<Layout>
+    return """
+        from layout import Layout;
+        <Layout>
         <H1>
             {globals.gettext("Hello, World!")}
         </H1>
@@ -28,6 +30,7 @@ def I18nHello(yolo: str, apple_count: int, orange_count: int, banana_count: int)
 
 
 class HelloWorld(XTemplate):
+    namespace = "tests.fastlife_app.views.app.i18n.hello_i18n"
     template = """<I18nHello
         yolo={yolo}
         apple_count={apple_count}

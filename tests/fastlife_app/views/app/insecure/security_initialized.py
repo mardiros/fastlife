@@ -12,6 +12,7 @@ class Person(BaseModel):
 
 
 class HelloWorld(XTemplate):
+    namespace = "tests.fastlife_app.components.helloworld"
     template = "<HelloWorld person={person}/>"
     person: Person | None = Field(default=None)
 

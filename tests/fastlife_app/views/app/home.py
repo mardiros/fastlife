@@ -11,6 +11,7 @@ from tests.fastlife_app.models import Account, Group, Person
 
 
 class HelloWorld(XTemplate):
+    namespace = "tests.fastlife_app.components.helloworld"
     template = """<HelloWorld person={person} />"""
     person: Person
 
@@ -24,6 +25,8 @@ async def hello_world(
 
 class AutoForm(XTemplate):
     template = """
+    from layout import Layout;
+
     <Layout>
       <div class="max-w-screen-lg mx-auto px-5 bg-white min-h-sceen">
         <Form hx-post="">

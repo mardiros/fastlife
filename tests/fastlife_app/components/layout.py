@@ -31,14 +31,14 @@ def Body():
     """
 
 
-@x_component()
+@x_component(namespace="layout")
 def Layout(children: XNode):
     return """
     <>
-    <!DOCTYPE html>
-    <html>
-    <layout.Head />
-    <layout.Body>{children}</layout.Body>
-    </html>
+        <!DOCTYPE html>
+        <html>
+            <Head />
+            <Body>{children}</Body>
+        </html>
     </>
     """

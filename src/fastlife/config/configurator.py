@@ -40,10 +40,7 @@ from fastlife.adapters.tamahagane.registry import (
     th_attach,
 )
 from fastlife.adapters.typer.model import CLICommand
-from fastlife.adapters.xcomponent.registry import (
-    DEFAULT_CATALOG_NS,
-    XComponentRegistry,
-)
+from fastlife.adapters.xcomponent.registry import XComponentRegistry
 from fastlife.config.openapiextra import OpenApiTag
 from fastlife.domain.model.template import InlineTemplate
 from fastlife.middlewares.base import AbstractMiddleware
@@ -790,15 +787,16 @@ class GenericConfigurator(Generic[TRegistry]):
         self.registry.renderers[renderer.template_type] = renderer  # type: ignore
         return self
 
-    def build_catalogs(self) -> dict[str, Catalog]:
+    def build_catalog(self) -> Catalog:
         """Build the xcomponent catalogs."""
-        return self._xcomponent_registry.build_catalogs()
+        return self._xcomponent_registry.build_catalog()
 
     def register_xcomponent(
         self,
         name: str,
         component: Component,
-        namespace: str = DEFAULT_CATALOG_NS,
+        *,
+        namespace: str,
     ) -> Self:
         """Register a component."""
         self._xcomponent_registry.register_xcomponent(
@@ -806,8 +804,14 @@ class GenericConfigurator(Generic[TRegistry]):
         )
         return self
 
-    def register_xfunction(self, name: str, func: Function) -> Self:
-        self._xcomponent_registry.register_xfunction(name, func)
+    def register_xfunction(
+        self,
+        name: str,
+        func: Function,
+        *,
+        namespace: str,
+    ) -> Self:
+        self._xcomponent_registry.register_xfunction(name, func, namespace=namespace)
         return self
 
     def register_job(

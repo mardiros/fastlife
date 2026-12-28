@@ -6,7 +6,7 @@ from typing import ClassVar
 from pydantic import BaseModel, Field
 from pydantic.config import ConfigDict
 
-from fastlife.adapters.xcomponent.registry import DEFAULT_CATALOG_NS
+from fastlife.adapters.xcomponent.registry import BUILTINS_CATALOG_NS
 
 
 class InlineTemplate(BaseModel):
@@ -34,4 +34,4 @@ class InlineTemplate(BaseModel):
 class XTemplate(InlineTemplate):
     """Template that render XComponents."""
 
-    namespace: ClassVar[str] = DEFAULT_CATALOG_NS
+    namespace: ClassVar[str] = BUILTINS_CATALOG_NS

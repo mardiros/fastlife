@@ -26,6 +26,7 @@ class MfaForm(BaseModel):
 
 class MFATemplate(XSigninTemplate):
     template = """
+    from layout import Layout;
     <Layout>
       <H2>second factor</H2>
       <div class="max-w-(--breakpoint-lg) mx-auto px-5 bg-white min-h-sceen">
