@@ -748,7 +748,7 @@ requires-dist = [
     { name = "sphinx-autodoc2", marker = "extra == 'docs'", specifier = ">=0.5.0,<1" },
     { name = "tamahagane", specifier = ">=1,<2" },
     { name = "typer", specifier = ">=0.21.1,<0.22.0" },
-    { name = "xcomponent", specifier = ">=0.14.0,<1" },
+    { name = "xcomponent", specifier = ">=0.14.0,<0.16" },
 ]
 provides-extras = ["testing", "docs"]
 
