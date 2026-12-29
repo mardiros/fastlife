@@ -12,7 +12,6 @@ from fastlife.adapters.xcomponent.registry import BUILTINS_CATALOG_NS, x_compone
 @x_component(namespace=BUILTINS_CATALOG_NS)
 def Form(
     children: XNode,
-    globals: Mapping[str, str],
     id: str | None = None,
     class_: str | None = None,
     method: Literal["get", "post"] | None = None,
@@ -39,9 +38,10 @@ def Form(
     :param hx_disable: HTMX attribute to disable HTMX processing
     """
     return """
+        from fastlife import theme;
         <form
             id={id}
-            class={class_ or globals.FORM_CLASS}
+            class={class_ or theme.FORM_CLASS}
             hx-disable={hx_disable}
             hx-post={hx_post}
             hx-select={hx_select}
@@ -161,6 +161,7 @@ def Input(
     :param autofocus: Whether the input should automatically receive focus
     """
     return """
+    from fastlife import theme;
     <input
         type={type}
         name={name}
@@ -171,7 +172,7 @@ def Input(
         pattern={pattern}
         inputmode={inputmode}
         autocomplete={autocomplete}
-        class={class_ or globals.INPUT_CLASS}
+        class={class_ or theme.INPUT_CLASS}
         autofocus={autofocus}
     />
     """
@@ -202,6 +203,7 @@ def Date(
     """
 
     return """
+    from fastlife import theme;
     <input
         type={type}
         name={name}
@@ -210,7 +212,7 @@ def Date(
         max={isoformat(max)}
         id={id}
         aria-label={aria_label}
-        class={class_ or globals.INPUT_CLASS}
+        class={class_ or theme.INPUT_CLASS}
     />
     """
 
@@ -241,6 +243,7 @@ def DateTime(
     :param step: define amplification factor, break iso date format.
     """
     return """
+    from fastlife import theme;
     <input
         type={type}
         name={name}
@@ -250,7 +253,7 @@ def DateTime(
         step={step}
         id={id}
         aria-label={aria_label}
-        class={class_ or globals.INPUT_CLASS}
+        class={class_ or theme.INPUT_CLASS}
     />
     """
 
@@ -336,6 +339,8 @@ def Button(
     :param full_width: Whether the button should span the full width of its container
     """
     return """
+    from fastlife import theme;
+
     <button
         type={type}
         name={name}
@@ -368,10 +373,10 @@ def Button(
         aria-label={aria_label}
         class={
             if (full_width) {
-                "w-full " + (class_ or globals.BUTTON_CLASS)
+                "w-full " + (class_ or theme.BUTTON_CLASS)
             }
             else {
-                class_ or globals.BUTTON_CLASS
+                class_ or theme.BUTTON_CLASS
             }
         }
         hidden={hidden}
@@ -405,12 +410,14 @@ def Checkbox(
     :param checked: Whether the checkbox should be initially checked
     """
     return """
+        from fastlife import theme;
+
         <input
             name={name}
             type="checkbox"
             id={id}
             value={value}
-            class={class_ or globals.CHECKBOX_CLASS }
+            class={class_ or theme.CHECKBOX_CLASS }
             checked={checked}
             />
     """
@@ -469,6 +476,8 @@ def Password(
     :param readonly: Whether the password field is read-only
     """
     return """
+    from fastlife import theme;
+
     <input
         name={name}
         type="password"
@@ -480,7 +489,7 @@ def Password(
         minlength={minlength}
         maxlength={maxlength}
         pattern={pattern}
-        class={class_ or globals.INPUT_CLASS}
+        class={class_ or theme.INPUT_CLASS}
         autofocus={autofocus}
         required={required}
         readonly={readonly}
@@ -511,7 +520,8 @@ def Label(
                   :attr:`fastlife.template_globals.Globals.LABEL_CLASS`
     """
     return """
-    <label for={for_} class={class_ or globals.LABEL_CLASS} id={id}>
+    from fastlife import theme;
+    <label for={for_} class={class_ or theme.LABEL_CLASS} id={id}>
         {children}
     </label>
     """
@@ -575,7 +585,9 @@ def Select(
     :param hx_swap: HTMX attribute to specify how the response content should be swapped
     """
     return """
-    <select name={name} id={id} class={class_ or globals.SELECT_CLASS}
+    from fastlife import theme;
+
+    <select name={name} id={id} class={class_ or theme.SELECT_CLASS}
             multiple={multiple}
             hx-get={hx_get}
             hx-trigger={hx_trigger}
@@ -624,13 +636,15 @@ def Radio(
     """
 
     return """
-    <div class={div_class or globals.RADIO_DIV_CLASS}>
+    from fastlife import thme;
+
+    <div class={div_class or theme.RADIO_DIV_CLASS}>
         <input type="radio" name={name} id={id} value={value}
-            class={class_ or globals.RADIO_INPUT_CLASS}
+            class={class_ or theme.RADIO_INPUT_CLASS}
             onclick={onclick}
             checked={checked}
             disabled={disabled} />
-        <Label for={id} class={label_class or globals.RADIO_LABEL_CLASS}>
+        <Label for={id} class={label_class or theme.RADIO_LABEL_CLASS}>
             {label}
         </Label>
     </div>
@@ -668,13 +682,14 @@ def Textarea(
     """
 
     return """
+    from fastlife import theme;
     <textarea
         name={name}
         id={id}
         aria-label={aria_label}
         placeholder={placeholder}
         readonly={readonly}
-        class={class_ or globals.INPUT_CLASS}>
+        class={class_ or theme.INPUT_CLASS}>
         {children}
     </textarea>
     """

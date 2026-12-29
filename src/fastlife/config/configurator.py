@@ -814,6 +814,16 @@ class GenericConfigurator(Generic[TRegistry]):
         self._xcomponent_registry.register_xfunction(name, func, namespace=namespace)
         return self
 
+    def register_xproperty(
+        self,
+        name: str,
+        prop: Function,
+        *,
+        namespace: str,
+    ) -> Self:
+        self._xcomponent_registry.register_xproperty(name, prop, namespace=namespace)
+        return self
+
     def register_job(
         self,
         job: JobHandler[TRegistry],

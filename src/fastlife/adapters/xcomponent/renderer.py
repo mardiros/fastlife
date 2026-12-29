@@ -124,7 +124,6 @@ class XRendererFactory(AbstractTemplateRendererFactory[XTemplate]):
     """
 
     def __init__(self, settings: "Settings", catalog: Catalog) -> None:
-        self.globals = resolve(settings.xcomponent_global_catalog_class)().model_dump()
         self.catalog = catalog
 
     def __call__(self, request: Request) -> AbstractTemplateRenderer[XTemplate]:
@@ -136,7 +135,6 @@ class XRendererFactory(AbstractTemplateRendererFactory[XTemplate]):
         :return: The renderer object that will process that request.
         """
         return XTemplateRenderer(
-            globals=self.globals,
             request=request,
             catalog=self.catalog,
         )

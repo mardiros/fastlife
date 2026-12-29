@@ -1,7 +1,5 @@
 """Navigation component."""
 
-from collections.abc import Mapping
-
 from xcomponent import XNode
 
 from fastlife.adapters.xcomponent.registry import BUILTINS_CATALOG_NS, x_component
@@ -11,7 +9,6 @@ from fastlife.adapters.xcomponent.registry import BUILTINS_CATALOG_NS, x_compone
 def A(
     href: str,
     children: XNode,
-    globals: Mapping[str, str],
     id: str | None = None,
     aria_label: str | None = None,
     class_: str | None = None,
@@ -44,6 +41,8 @@ def A(
     """
 
     return """
+        from fastlife import theme;
+
         <a
             href={href}
             id={id}
@@ -60,7 +59,7 @@ def A(
                 else { hx_push_url }
             }
             hx-select={hx_select}
-            class={class_ or globals.A_CLASS}
+            class={class_ or theme.A_CLASS}
         >
             {children}
         </a>

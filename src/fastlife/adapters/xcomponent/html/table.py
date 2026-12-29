@@ -1,7 +1,5 @@
 """Table components."""
 
-from collections.abc import Mapping
-
 from xcomponent import XNode
 
 from fastlife.adapters.xcomponent.registry import BUILTINS_CATALOG_NS, x_component
@@ -10,7 +8,6 @@ from fastlife.adapters.xcomponent.registry import BUILTINS_CATALOG_NS, x_compone
 @x_component(namespace=BUILTINS_CATALOG_NS)
 def Table(
     children: XNode,
-    globals: Mapping[str, str],
     id: str | None = None,
     class_: str | None = None,
 ) -> str:
@@ -22,7 +19,9 @@ def Table(
         :attr:`fastlife.template_globals.Globals.TABLE_CLASS`.
     """
     return """
-    <table id={id} class={class_ or globals.TABLE_CLASS}>
+    from fastlife import theme;
+
+    <table id={id} class={class_ or theme.TABLE_CLASS}>
         {children}
     </table>
     """
@@ -31,7 +30,6 @@ def Table(
 @x_component(namespace=BUILTINS_CATALOG_NS)
 def Thead(
     children: XNode,
-    globals: Mapping[str, str],
     id: str | None = None,
     class_: str | None = None,
 ) -> str:
@@ -51,7 +49,6 @@ def Thead(
 @x_component(namespace=BUILTINS_CATALOG_NS)
 def Tbody(
     children: XNode,
-    globals: Mapping[str, str],
     id: str | None = None,
     class_: str | None = None,
 ) -> str:
@@ -71,7 +68,6 @@ def Tbody(
 @x_component(namespace=BUILTINS_CATALOG_NS)
 def Tfoot(
     children: XNode,
-    globals: Mapping[str, str],
     id: str | None = None,
     class_: str | None = None,
 ) -> str:
@@ -91,7 +87,6 @@ def Tfoot(
 @x_component(namespace=BUILTINS_CATALOG_NS)
 def Th(
     children: XNode,
-    globals: Mapping[str, str],
     id: str | None = None,
     class_: str | None = None,
 ) -> str:
@@ -103,7 +98,9 @@ def Th(
         :attr:`fastlife.template_globals.Globals.TH_CLASS`.
     """
     return """
-    <th id={id} class={class_ or globals.TH_CLASS}>
+    from fastlife import theme;
+
+    <th id={id} class={class_ or theme.TH_CLASS}>
         {children}
     </th>
     """
@@ -112,7 +109,6 @@ def Th(
 @x_component(namespace=BUILTINS_CATALOG_NS)
 def Td(
     children: XNode,
-    globals: Mapping[str, str],
     id: str | None = None,
     class_: str | None = None,
 ) -> str:
@@ -124,7 +120,9 @@ def Td(
         :attr:`fastlife.template_globals.Globals.TD_CLASS`.
     """
     return """
-    <td id={id} class={class_ or globals.TD_CLASS}>
+    from fastlife import theme;
+
+    <td id={id} class={class_ or theme.TD_CLASS}>
         {children}
     </td>
     """

@@ -38,15 +38,17 @@ class Group(BaseModel):
 
 class GroupsChoice(Widget[Any]):
     template = """
+    from fastlife import theme;
+
     <Widget widget_id={id} removable={removable}>
       <Details id={id}>
         <Summary id={id + '-summary'}>
-          <H3 class={globals.H3_SUMMARY_CLASS}>{title}</H3>
+          <H3 class={theme.H3_SUMMARY_CLASS}>{title}</H3>
           <OptionalErrorText text={error} />
         </Summary>
         <div>
           {
-            for group in all_groups {
+            for (group in all_groups) <>
               <div class="flex items-center">
                 <Checkbox id={group.id} name={name + '[]' } value={group.name}
                   checked="FIXME value and group.name in value" />
@@ -55,7 +57,7 @@ class GroupsChoice(Widget[Any]):
                   {group.name}
                 </Label>
               </div>
-            }
+            <>
           }
         </div>
       </Details>

@@ -27,7 +27,7 @@ chevron = """<svg aria-hidden="true"
             """
             <Details>
               <Summary id="my-summary">
-                <H3 class={globals.H3_SUMMARY_CLASS}>A title</H3>
+                <H3 class={theme.H3_SUMMARY_CLASS}>A title</H3>
               </Summary>
               <div>Some content</div>
             </Details>
