@@ -12,7 +12,7 @@ from pydantic import BaseModel
 from pydantic.fields import FieldInfo
 from xcomponent import Catalog, Markup
 
-from fastlife import Request, XTemplate
+from fastlife import GenericRequest, Localizer, Request, XTemplate
 from fastlife.adapters.xcomponent.pydantic_form.widget_factory.factory import (
     WidgetFactory,
 )
@@ -40,6 +40,11 @@ def i18n() -> Localizer:
 @x_property(name="request", namespace="fastlife")
 def request() -> GenericRequest:
     raise NotImplementedError
+
+
+@x_property(name="authenticated_user", namespace="fastlife")
+def authenticated_user() -> Any:
+    return None
 
 
 class XTemplateRenderer(

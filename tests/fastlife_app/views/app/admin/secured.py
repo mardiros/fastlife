@@ -33,9 +33,10 @@ User = Annotated[UserAccount, Depends(authenticated_user)]
 
 class Secured(XTemplate):
     template = """
+    from fastlife import authenticated_user;
     from layout import Layout;
     <Layout>
-      <H1>Welcome back { globals.authenticated_user.username }!</H1>
+      <H1>Welcome back { authenticated_user.username }!</H1>
       <A href="/admin/logout">logout</A>
 
       <H2>Say Hello too ?</H2>
@@ -51,11 +52,14 @@ class Secured(XTemplate):
 
 class HelloWorld(XTemplate):
     template = """
+    from fastlife import authenticated_user;
+    from layout import Layout;
+
     <Layout>
 
       <H1>Hello {person.nick}!</H1>
 
-      <H2>{globals.authenticated_user.username}, Say Hello too ?</H2>
+      <H2>{authenticated_user.username}, Say Hello too ?</H2>
       <Form  method="post">
         <Input name="payload.nick" label="Name" />
         <Button aria-label="submit">Submit</Button>

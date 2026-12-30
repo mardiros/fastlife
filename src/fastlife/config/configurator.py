@@ -690,6 +690,11 @@ class GenericConfigurator(Generic[TRegistry]):
                     return resp
 
                 globs = await self._build_renderer_globals(request)
+
+                if request.security_policy:
+                    authenticated_user = await request.security_policy.identity()
+                    resp.properties["fastlife.authenticated_user"] = authenticated_user
+
                 return request.registry.get_renderer(resp)(request).render(
                     resp.template,
                     params=resp,

@@ -99,13 +99,6 @@ class SecurityPolicy(AbstractSecurityPolicy[MyRegistry, AuthnToken, UserAccount]
         self.request.session.clear()
 
 
-async def get_authenticated_user(request: MyRequest) -> AuthnToken | None:
-    if request.security_policy is None:
-        return None
-    return await request.security_policy.identity()
-
-
 @configure
 def includeme(config: Configurator):
     config.set_security_policy(SecurityPolicy)
-    config.add_renderer_global("authenticated_user", get_authenticated_user)
