@@ -43,12 +43,14 @@ class YourFault(Exception):
 
 
 class Error500(XTemplate):
+    namespace = "tests.fastlife_app.views.app.failed"
     template = """<E500 message={message} />"""
     http_status_code: int = Field(default=500)
     message: str
 
 
 class Error422(XTemplate):
+    namespace = "tests.fastlife_app.views.app.failed"
     template = """<E422 message={message} />"""
     http_status_code: int = Field(default=422)
     message: str

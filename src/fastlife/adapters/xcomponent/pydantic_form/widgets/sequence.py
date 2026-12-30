@@ -14,10 +14,12 @@ from .base import TWidget, TypeWrapper, Widget
 
 class SequenceWidget(Widget[Sequence[TWidget]]):
     template = """
+    from fastlife import i18n, theme;
+
     <Widget widget_id={id} removable={removable}>
       <Details id={id}>
         <Summary id={id + '-summary'}>
-          <H3 class={globals.H3_SUMMARY_CLASS}>{ globals.gettext(title) }</H3>
+          <H3 class={theme.H3_SUMMARY_CLASS}>{ i18n.gettext(title) }</H3>
           <OptionalErrorText text={error} />
         </Summary>
         <div>

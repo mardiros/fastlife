@@ -10,24 +10,29 @@ from fastlife.adapters.xcomponent.registry import x_component
 
 @x_component()
 def I18nHello(yolo: str, apple_count: int, orange_count: int, banana_count: int) -> str:
-    return """<Layout>
+    return """
+    from fastlife import i18n, request, theme;
+    from layout import Layout;
+
+    <Layout>
         <H1>
-            {globals.gettext("Hello, World!")}
+            {i18n.gettext("Hello, World!")}
         </H1>
         <p>
-            {globals.gettext("How are you today ?")}
+            {i18n.gettext("How are you today ?")}
         </p>
-        <p> {globals.gettext("Remember that {yolo}.", yolo=yolo)}</p>
-        <p> {globals.ngettext("{num} apple", "{num} apples", apple_count)}</p>
-        <p> {globals.ngettext("{num} orange", "{num} oranges", orange_count)}</p>
-        <p> {globals.ngettext("banana!", "bananas!", banana_count)}</p>
+        <p> {i18n.gettext("Remember that {yolo}.", yolo=yolo)}</p>
+        <p> {i18n.ngettext("{num} apple", "{num} apples", apple_count)}</p>
+        <p> {i18n.ngettext("{num} orange", "{num} oranges", orange_count)}</p>
+        <p> {i18n.ngettext("banana!", "bananas!", banana_count)}</p>
 
-        <A href={globals.request.url_path_for('more-i18n')}>{globals.gettext("See more...")}</A>
-        </Layout>
+        <A href={request.url_path_for('more-i18n')}>{i18n.gettext("See more...")}</A>
+    </Layout>
     """
 
 
 class HelloWorld(XTemplate):
+    namespace = "tests.fastlife_app.views.app.i18n.hello_i18n"
     template = """<I18nHello
         yolo={yolo}
         apple_count={apple_count}

@@ -50,6 +50,8 @@ class Person(BaseModel):
 
 class HelloWorld(XTemplate):
     template = """
+    from fastlife.pydantic_form import form;
+
     <html>
         <body>
           <H1>Hello {
@@ -61,7 +63,7 @@ class HelloWorld(XTemplate):
               }
           }!</H1>
           <Form method="post">
-            {{ pydantic_form(person) }}
+            {{ form.render_fieldset(person) }}
             <Button>Submit</Button>
           </Form>
         </body>
@@ -134,6 +136,8 @@ class Person(BaseModel):
 
 class HelloWorld(XTemplate):
     template = """
+    from fastlife.pydantic_form import form;
+
     <html>
         <body>
           <H1>Hello {
@@ -146,7 +150,7 @@ class HelloWorld(XTemplate):
               }
           }!</H1>
           <Form method="post">
-            {{ pydantic_form(person) }}
+            {{ form.render_fieldset(person) }}
             <Button>Submit</Button>
           </Form>
         </body>
@@ -185,7 +189,7 @@ a full control of the rendering. We just need to inherits a class from
 from typing import Annotated
 from uuid import UUID, uuid1
 
-from fastlife.adapters.xcomponent.pydantic_form.widgets.base import CustomWidget, Widget
+from fastlife import CustomWidget, Widget
 from fastlife.adapters.xcomponent.pydantic_form.widgets.hidden import HiddenWidget
 from fastlife.adapters.xcomponent.pydantic_form.widgets.text import TextareaWidget
 from pydantic import BaseModel, Field
@@ -193,7 +197,21 @@ from pydantic import BaseModel, Field
 
 class MyWidget(Widget[str]):
     def get_template(self) -> str:
-        return "MyWidget.jinja"
+        template = """
+        <Widget widget_id={id} removable={removable}>
+          <div class="pt-4">
+            <Label for={id}>Username:</Label>
+            <OptionalErrorText text={error} />
+            <Input name={name} id={id}
+                value={str(value or "")}
+                type="text"
+                pattern="^[a-zA-Z]{1}[0-9a-zA-Z_]{2,40})$"
+                autocomplete="nickname"
+                placeholder={placeholder} />
+            <Hint text={hint} />
+          </div>
+        </Widget>
+        """
 
 
 class PetForm(BaseModel):
@@ -208,29 +226,12 @@ class PetForm(BaseModel):
 
 We can update the form to do the hello in {term}`HTMX`
 
-```bash
-cat << 'EOF' > src/myapp/templates/HelloWorld.jinja
-{# def person #}
-<html>
-    <head>
-    <script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.0/dist/htmx.min.js" integrity="sha384-BvJpBiO8Kh31EqtJe5DRIeWrHWnCGkwytKs9NKFi86Hhw96dEqdEMzZDeK9iEGTc" crossorigin="anonymous"></script>
-    </head>
-    <body>
-      <Form hx-post="{globals.request.url_for('hx-hello')}" hx-target="#hello-world">
-        {pydantic_form(person)}
-        <Button>Submit</Button>
-      </Form>
-    </body>
-<html>
-EOF
-```
-
 Now we have a form that post on a route named `hx-hello` and its response,
 will replace the inner html part of the element with the id "hello-world".
 
 lets add this view.
 
-```
+```python
 cat << 'EOF' > src/myapp/views.py
 from typing import Annotated
 
@@ -247,14 +248,21 @@ class Person(BaseModel):
 
 class HelloWorld(XTemplate):
     template = """
+    from fastlife import request;
+    from fastlife.pydantic_form import form;
+    
     <html>
+        <head>
+        <script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.0/dist/htmx.min.js" integrity="sha384-BvJpBiO8Kh31EqtJe5DRIeWrHWnCGkwytKs9NKFi86Hhw96dEqdEMzZDeK9iEGTc" crossorigin="anonymous"></script>
+        </head>
         <body>
-          <Form method="post">
-            {pydantic_form(person)}
+          <Form hx-post="{request.url_for('hx-hello')}" hx-target="#hello-world">
+            {form.render_fieldset(person)}
             <Button>Submit</Button>
           </Form>
         </body>
     <html>
+
     """
     person: FormModel[Person]
 

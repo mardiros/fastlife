@@ -21,12 +21,14 @@ class Option(TypedDict):
 @x_component(namespace=PYDANTICFORM_CATALOG_NS)
 def DropDownWidgetOption(id: str, opt: Option) -> str:
     return """
+    from fastlife import i18n;
+
     <Option
         value={opt.value}
         id={id + "-" + opt.value.replace(" ", " -")}
         selected={value and value == opt.value}
         >
-      {globals.gettext(opt.text)}
+      {i18n.gettext(opt.text)}
     </Option>
     """
 
@@ -37,9 +39,11 @@ class DropDownWidget(Widget[str]):
     """
 
     template = """
+    from fastlife import i18n;
+
     <Widget widget_id={id} removable={removable}>
       <div class="pt-4">
-        <Label for={id}>{ globals.gettext(title) }</Label>
+        <Label for={id}>{ i18n.gettext(title) }</Label>
         <Select name={name} id={id}>
           {
             for (opt in options)  <>

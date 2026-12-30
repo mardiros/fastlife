@@ -6,15 +6,16 @@ from fastlife import XTemplate, x_component
 @x_component(namespace="login")
 def Layout(children: XNode):
     return """
+    from layout import Layout;
     <>
     <!DOCTYPE html>
     <html>
-    <layout.Head />
-    <layout.Body>
-        <div style="background: #ee0000">
-        {children}
-        </div>
-    </layout.Body>
+        <Head />
+        <Body>
+            <div style="background: #ee0000">
+            {children}
+            </div>
+        </Body>
     </html>
     </>
     """

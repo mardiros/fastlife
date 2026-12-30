@@ -40,10 +40,7 @@ from fastlife.adapters.tamahagane.registry import (
     th_attach,
 )
 from fastlife.adapters.typer.model import CLICommand
-from fastlife.adapters.xcomponent.registry import (
-    DEFAULT_CATALOG_NS,
-    XComponentRegistry,
-)
+from fastlife.adapters.xcomponent.registry import XComponentRegistry
 from fastlife.config.openapiextra import OpenApiTag
 from fastlife.domain.model.template import InlineTemplate
 from fastlife.middlewares.base import AbstractMiddleware
@@ -624,16 +621,9 @@ class GenericConfigurator(Generic[TRegistry]):
 
     async def _build_renderer_globals(self, request: Request) -> dict[str, Any]:
         """
-        Build globals variables accessible in any templates.
+        Build custom globals variables accessible in any templates.
 
-        * `request` is the {class}`current request <fastlife.request.request.Request>`
-        * `authenticated_user` is used to access to the authenticated user if the
-            security policy has been installed.
-        * `csrf_token` is used to build {class}`fastlife.domain.model.csrf.CsrfToken`.
-        * `gettext`, `ngettext`, `dgettext`, `dngettext`, `pgettext`, `dpgettext`,
-        `npgettext`, `dnpgettext` methods are installed for i18n purpose.
         """
-        lczr = request.registry.localizer(request.locale_name)
         custom_globals = {}
         renderer_globals: dict[str, Any] = {
             **self._renderer_globals,
@@ -645,8 +635,6 @@ class GenericConfigurator(Generic[TRegistry]):
                     val = await val
             custom_globals[key] = val
         return {
-            "request": request,
-            **lczr.as_dict(),
             **custom_globals,
             **request.renderer_globals,
         }
@@ -696,6 +684,11 @@ class GenericConfigurator(Generic[TRegistry]):
                     return resp
 
                 globs = await self._build_renderer_globals(request)
+
+                if request.security_policy:
+                    authenticated_user = await request.security_policy.identity()
+                    resp.properties["fastlife.authenticated_user"] = authenticated_user
+
                 return request.registry.get_renderer(resp)(request).render(
                     resp.template,
                     params=resp,
@@ -778,7 +771,6 @@ class GenericConfigurator(Generic[TRegistry]):
         """
         Add a render for a given file extension.
 
-        :param file_ext: the file extention of your templates.
         :param renderer: the renderer that will render the template.
         """
         # we don't want to expose the renderer publicly as mutable
@@ -790,15 +782,16 @@ class GenericConfigurator(Generic[TRegistry]):
         self.registry.renderers[renderer.template_type] = renderer  # type: ignore
         return self
 
-    def build_catalogs(self) -> dict[str, Catalog]:
+    def build_catalog(self) -> Catalog:
         """Build the xcomponent catalogs."""
-        return self._xcomponent_registry.build_catalogs()
+        return self._xcomponent_registry.build_catalog()
 
     def register_xcomponent(
         self,
         name: str,
         component: Component,
-        namespace: str = DEFAULT_CATALOG_NS,
+        *,
+        namespace: str,
     ) -> Self:
         """Register a component."""
         self._xcomponent_registry.register_xcomponent(
@@ -806,8 +799,24 @@ class GenericConfigurator(Generic[TRegistry]):
         )
         return self
 
-    def register_xfunction(self, name: str, func: Function) -> Self:
-        self._xcomponent_registry.register_xfunction(name, func)
+    def register_xfunction(
+        self,
+        name: str,
+        func: Function,
+        *,
+        namespace: str,
+    ) -> Self:
+        self._xcomponent_registry.register_xfunction(name, func, namespace=namespace)
+        return self
+
+    def register_xproperty(
+        self,
+        name: str,
+        prop: Function,
+        *,
+        namespace: str,
+    ) -> Self:
+        self._xcomponent_registry.register_xproperty(name, prop, namespace=namespace)
         return self
 
     def register_job(

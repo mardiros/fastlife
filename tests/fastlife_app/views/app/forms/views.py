@@ -12,13 +12,15 @@ from fastlife.domain.model.template import XTemplate
 from fastlife.shared_utils.resolver import resolve
 
 
-@x_component()
+@x_component(namespace="form")
 def TestForm(model: BaseModel) -> str:
     return """
+    from fastlife.pydantic_form import form;
+    from layout import Layout;
     <Layout>
       <div class="max-w-(--breakpoint-lg) mx-auto px-5 bg-white min-h-sceen">
         <Form method="post">
-          { globals.pydantic_form(model) }
+          { form.render_fieldset(model) }
           <Button>Submit</Button>
         </Form>
       </div>
@@ -27,6 +29,7 @@ def TestForm(model: BaseModel) -> str:
 
 
 class TestFormPage(XTemplate):
+    namespace = "form"
     template = "<TestForm model={model} />"
     model: FormModel[Any]
 

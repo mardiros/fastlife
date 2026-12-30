@@ -1,7 +1,5 @@
 """Collapsible components, using details/summary."""
 
-from collections.abc import Mapping
-
 from xcomponent import XNode
 
 from fastlife.adapters.xcomponent.registry import BUILTINS_CATALOG_NS, x_component
@@ -10,7 +8,6 @@ from fastlife.adapters.xcomponent.registry import BUILTINS_CATALOG_NS, x_compone
 @x_component(namespace=BUILTINS_CATALOG_NS)
 def Details(
     children: XNode,
-    globals: Mapping[str, str],
     id: str | None = None,
     class_: str | None = None,
     open: bool = True,
@@ -20,9 +17,10 @@ def Details(
 
     .. code-block:: html
 
+      from fastlife import theme;
       <Details>
         <Summary id="my-summary">
-          <H3 class={globals.H3_SUMMARY_CLASS}>A title</H3>
+          <H3 class={theme.H3_SUMMARY_CLASS}>A title</H3>
         </Summary>
         <div>
           Some content
@@ -35,7 +33,9 @@ def Details(
     :param open: open/close state.
     """
     return """
-    <details id={id} class={class_ or globals.DETAILS_CLASS} open={open}>
+    from fastlife import theme;
+
+    <details id={id} class={class_ or theme.DETAILS_CLASS} open={open}>
         {children}
     </details>
     """
@@ -44,7 +44,6 @@ def Details(
 @x_component(namespace=BUILTINS_CATALOG_NS)
 def Summary(
     children: XNode,
-    globals: Mapping[str, str],
     id: str | None = None,
     class_: str | None = None,
     open: bool = True,
@@ -59,16 +58,18 @@ def Summary(
     :param open: Open or collapse the content of the details.
     """
     return """
-    <summary id={id} class={class_ or globals.SUMMARY_CLASS}
+    from fastlife import theme;
+
+    <summary id={id} class={class_ or theme.SUMMARY_CLASS}
       style="list-style: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;"
       onclick={"document.getElementById('" + id + "-icon').classList.toggle('rotate-90')"}>
       <Icon name="chevron-right" id={id + '-icon'}
         class={
             if (open) {
-                globals.SUMMARY_OPEN_ICON_CLASS
+                theme.SUMMARY_OPEN_ICON_CLASS
             }
             else {
-                globals.SUMMARY_CLOSED_ICON_CLASS
+                theme.SUMMARY_CLOSED_ICON_CLASS
             }
         }/>
         { children }

@@ -12,9 +12,11 @@ class DateWidget(Widget[date]):
     """
 
     template = """
+    from fastlife import i18n;
+
     <Widget widget_id={id} removable={removable}>
       <div class="pt-4">
-        <Label for={id}>{globals.gettext(title)}</Label>
+        <Label for={id}>{i18n.gettext(title)}</Label>
         <OptionalErrorText text={error} />
         <Date name={name} value={value} type={input_type} id={id}
           aria-label={aria_label} min={min} max={max} />
@@ -38,9 +40,11 @@ class DateTimeWidget(Widget[datetime]):
     """
 
     template = """
+    from fastlife import i18n;
+
     <Widget widget_id={id} removable={removable}>
       <div class="pt-4">
-        <Label for={id}>{globals.gettext(title)}</Label>
+        <Label for={id}>{i18n.gettext(title)}</Label>
         <OptionalErrorText text={error} />
         <DateTime name={name} value={value} type={input_type} id={id}
           aria-label={aria_label} min={min} max={max} />

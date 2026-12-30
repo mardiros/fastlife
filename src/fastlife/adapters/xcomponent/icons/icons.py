@@ -40,7 +40,7 @@ def get_from_zip(
     return None
 
 
-@x_function()
+@x_function(namespace="fastlife.icons")
 def load_icon(
     name: str,
     mode: str,
@@ -95,5 +95,6 @@ def Icon(
     :param class_: css class to set.
     """
     return """
+    from fastlife.icons import load_icon;
     <>{load_icon(name, mode, id, title, class_)}</>
     """

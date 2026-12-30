@@ -1,5 +1,5 @@
 import re
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator
 from typing import Any
 
 import bs4
@@ -11,7 +11,6 @@ from fastlife.adapters.fastapi.routing.router import Router
 from fastlife.config.configurator import Configurator
 from fastlife.domain.model.request import GenericRequest
 from fastlife.settings import Settings
-from fastlife.shared_utils.resolver import resolve
 
 
 @pytest.fixture(autouse=True, scope="session")
@@ -26,7 +25,7 @@ def configurator() -> Configurator:
 
 @pytest.fixture(autouse=True, scope="session")
 def catalog(configurator: Configurator) -> Catalog:
-    return configurator.build_catalogs()["app"]
+    return configurator.build_catalog()
 
 
 @pytest.fixture()
@@ -48,19 +47,21 @@ def dummy_request(
 
 
 @pytest.fixture()
-def globals(settings: Settings, dummy_request: Any) -> Mapping[str, str]:
-    globs = resolve(settings.xcomponent_global_catalog_class)().model_dump()
-    globs["request"] = dummy_request
-    return globs
-
-
-@pytest.fixture()
 def soup_rendered(
     template_string: str,
-    globals: Mapping[str, str],
+    dummy_request: Any,
     catalog: Catalog,
 ) -> Iterator[bs4.PageElement]:
-    rendered = catalog.render(template_string.strip(), globals=globals)
+
+    @catalog.property(namespace="fastlife")
+    def request():
+        raise NotImplementedError
+
+    rendered = catalog.render(
+        template_string.strip(),
+        namespace="builtins",
+        properties={"fastlife.request": dummy_request},
+    )
     rendered = re.sub(r">\s+<", "><", rendered).strip()
     soup = bs4.BeautifulSoup(rendered, "html.parser")
     try:

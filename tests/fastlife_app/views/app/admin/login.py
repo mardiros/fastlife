@@ -21,11 +21,13 @@ class LoginForm(BaseModel):
 
 class LoginTemplate(XSigninTemplate):
     template = """
+    from fastlife.pydantic_form import form;
+    from layout import Layout;
     <Layout>
       <H2>Let's authenticate</H2>
       <div class="max-w-(--breakpoint-lg) mx-auto px-5 bg-white min-h-sceen">
         <Form hx-post>
-          {globals.pydantic_form(model=model)}
+          {form.render_fieldset(model=model)}
           <Button aria-label="login">Login</Button>
         </Form>
       </div>

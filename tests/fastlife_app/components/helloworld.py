@@ -11,6 +11,8 @@ def HelloWorld(
 ):
     # lang JSX
     return """
+        from layout import Layout;
+
         <Layout>
         <H1>Hello {
             if (person and person.nick) {

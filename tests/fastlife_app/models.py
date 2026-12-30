@@ -3,6 +3,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, Field, SecretStr, field_validator
 
+from fastlife import CustomWidget, HiddenWidget
 from fastlife.adapters.xcomponent.pydantic_form.widgets.base import Widget
 
 
@@ -25,7 +26,9 @@ _groupid = nextid()
 
 
 class Group(BaseModel):
-    id: int = Field(default_factory=lambda: next(_groupid))
+    id: Annotated[int, CustomWidget(HiddenWidget)] = Field(
+        default_factory=lambda: next(_groupid)
+    )
     name: str = Field(title="Group name")
     permissions: list[Permission] = Field(title="Permissions", default_factory=list)
 
@@ -38,24 +41,28 @@ class Group(BaseModel):
 
 class GroupsChoice(Widget[Any]):
     template = """
+    from fastlife import theme;
+    from tests.fastlife_app import all_groups;
+
     <Widget widget_id={id} removable={removable}>
       <Details id={id}>
         <Summary id={id + '-summary'}>
-          <H3 class={globals.H3_SUMMARY_CLASS}>{title}</H3>
+          <H3 class={theme.H3_SUMMARY_CLASS}>{title}</H3>
           <OptionalErrorText text={error} />
         </Summary>
         <div>
+          all_groups {len(all_groups)}...<br/>
           {
-            for group in all_groups {
+            for (group in all_groups) <>
               <div class="flex items-center">
                 <Checkbox id={group.id} name={name + '[]' } value={group.name}
-                  checked="FIXME value and group.name in value" />
+                  checked={value and group.name in value} />
                 <Label class="ms-2 text-base text-neutral-900 dark:text-white"
                   for={group.id}>
                   {group.name}
                 </Label>
               </div>
-            }
+            </>
           }
         </div>
       </Details>
@@ -95,7 +102,7 @@ class Account(BaseModel):
         default=None,
     )
 
-    groups: Annotated[list[Group], GroupsChoice] = Field(
+    groups: Annotated[list[Group], CustomWidget(GroupsChoice)] = Field(
         title="Group", default_factory=list
     )
 

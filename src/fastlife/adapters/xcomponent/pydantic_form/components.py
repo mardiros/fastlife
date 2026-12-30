@@ -16,7 +16,9 @@ def ErrorText(
         :attr:`fastlife.template_globals.Globals.ERROR_CLASS`.
     """
     return """
-        <span class={class_ or globals.ERROR_CLASS}>{text}</span>
+        from fastlife import theme;
+
+        <span class={class_ or theme.ERROR_CLASS}>{text}</span>
     """
 
 
@@ -60,12 +62,13 @@ def FatalError(
     :param text_class: css class for the node, defaults to :attr:`fastlife.template_globals.Globals.FATAL_ERROR_TEXT_CLASS`.
     """
     return """
+    from fastlife import theme;
     <>
     {
       if (message) <>
-        <div class={class_ or globals.FATAL_ERROR_CLASS} role="alert">
-          <Icon name="fire" class={icon_class or globals.FATAL_ERROR_ICON_CLASS} />
-          <span class={text_class or globals.FATAL_ERROR_TEXT_CLASS}>{message}</span>
+        <div class={class_ or theme.FATAL_ERROR_CLASS} role="alert">
+          <Icon name="fire" class={icon_class or theme.FATAL_ERROR_ICON_CLASS} />
+          <span class={text_class or theme.FATAL_ERROR_TEXT_CLASS}>{message}</span>
         </div>
       </>
     }
