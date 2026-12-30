@@ -621,14 +621,8 @@ class GenericConfigurator(Generic[TRegistry]):
 
     async def _build_renderer_globals(self, request: Request) -> dict[str, Any]:
         """
-        Build globals variables accessible in any templates.
+        Build custom globals variables accessible in any templates.
 
-        * `request` is the {class}`current request <fastlife.request.request.Request>`
-        * `authenticated_user` is used to access to the authenticated user if the
-            security policy has been installed.
-        * `csrf_token` is used to build {class}`fastlife.domain.model.csrf.CsrfToken`.
-        * `gettext`, `ngettext`, `dgettext`, `dngettext`, `pgettext`, `dpgettext`,
-        `npgettext`, `dnpgettext` methods are installed for i18n purpose.
         """
         custom_globals = {}
         renderer_globals: dict[str, Any] = {
@@ -777,7 +771,6 @@ class GenericConfigurator(Generic[TRegistry]):
         """
         Add a render for a given file extension.
 
-        :param file_ext: the file extention of your templates.
         :param renderer: the renderer that will render the template.
         """
         # we don't want to expose the renderer publicly as mutable
