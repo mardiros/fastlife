@@ -37,6 +37,11 @@ def i18n() -> Localizer:
     raise NotImplementedError
 
 
+@x_property(name="request", namespace="fastlife")
+def request() -> GenericRequest:
+    raise NotImplementedError
+
+
 class XTemplateRenderer(
     AbstactPydanticFormRenderer, AbstractTemplateRenderer[XTemplate]
 ):
@@ -113,12 +118,12 @@ class XTemplateRenderer(
         params = {
             k: getattr(template, k) for k in template.__class__.model_fields.keys()
         }
-        properties = params.pop("properties", {})
-        properties["fastlife.pydantic_form.form"] = self
-        properties["fastlife.i18n"] = self.request.registry.localizer(
-            self.request.locale_name
-        )
-
+        properties = {
+            **params.pop("properties", {}),
+            "fastlife.request": self.request,
+            "fastlife.pydantic_form.form": self,
+            "fastlife.i18n": self.request.registry.localizer(self.request.locale_name),
+        }
         try:
             ret = self.catalog.render(
                 template.template,

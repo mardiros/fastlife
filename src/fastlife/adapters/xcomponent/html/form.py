@@ -57,13 +57,15 @@ def Form(
 
 
 @x_component(namespace=BUILTINS_CATALOG_NS)
-def CsrfToken(globals: dict[str, str]) -> str:
+def CsrfToken() -> str:
     """Generate the html hidden field for CSRF validation."""
     return """
-        <Hidden
-            name={globals.request.csrf_token.name}
-            value={globals.request.csrf_token.value}
-            />
+    from fastlife import request;
+
+    <Hidden
+        name={request.csrf_token.name}
+        value={request.csrf_token.value}
+        />
     """
 
 

@@ -248,6 +248,7 @@ class Person(BaseModel):
 
 class HelloWorld(XTemplate):
     template = """
+    from fastlife import request;
     from fastlife.pydantic_form import form;
     
     <html>
@@ -255,7 +256,7 @@ class HelloWorld(XTemplate):
         <script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.0/dist/htmx.min.js" integrity="sha384-BvJpBiO8Kh31EqtJe5DRIeWrHWnCGkwytKs9NKFi86Hhw96dEqdEMzZDeK9iEGTc" crossorigin="anonymous"></script>
         </head>
         <body>
-          <Form hx-post="{globals.request.url_for('hx-hello')}" hx-target="#hello-world">
+          <Form hx-post="{request.url_for('hx-hello')}" hx-target="#hello-world">
             {form.render_fieldset(person)}
             <Button>Submit</Button>
           </Form>

@@ -123,7 +123,6 @@ async def test_global_vars(conf: Configurator, dummy_request_param: Any):
         "synchronous_hook": get_synchronous_hook,
         "sync_nfo": "synchrounos",
         "authenticated_user": "anonymous",
-        "request": dummy_request_param,
     }
 
     dummy_request_param.app.router = conf._current_router
@@ -133,7 +132,6 @@ async def test_global_vars(conf: Configurator, dummy_request_param: Any):
         "synchronous_hook": get_synchronous_hook,
         "sync_nfo": "synchrounos",
         "authenticated_user": "anonymous",
-        "request": dummy_request_param,
     }
 
 

@@ -641,7 +641,6 @@ class GenericConfigurator(Generic[TRegistry]):
                     val = await val
             custom_globals[key] = val
         return {
-            "request": request,
             **custom_globals,
             **request.renderer_globals,
         }

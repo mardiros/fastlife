@@ -11,9 +11,10 @@ from fastlife.adapters.xcomponent.registry import x_component
 @x_component()
 def I18nHello(yolo: str, apple_count: int, orange_count: int, banana_count: int) -> str:
     return """
-    from fastlife import i18n, theme;
-        from layout import Layout;
-        <Layout>
+    from fastlife import i18n, request, theme;
+    from layout import Layout;
+
+    <Layout>
         <H1>
             {i18n.gettext("Hello, World!")}
         </H1>
@@ -25,8 +26,8 @@ def I18nHello(yolo: str, apple_count: int, orange_count: int, banana_count: int)
         <p> {i18n.ngettext("{num} orange", "{num} oranges", orange_count)}</p>
         <p> {i18n.ngettext("banana!", "bananas!", banana_count)}</p>
 
-        <A href={globals.request.url_path_for('more-i18n')}>{i18n.gettext("See more...")}</A>
-        </Layout>
+        <A href={request.url_path_for('more-i18n')}>{i18n.gettext("See more...")}</A>
+    </Layout>
     """
 
 
