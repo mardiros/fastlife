@@ -2,12 +2,17 @@ from typing import Annotated
 
 from fastlife import (
     FormModel,
-    Request,
     XTemplate,
     form_model,
     view_config,
 )
+from fastlife.adapters.xcomponent.registry import x_property
 from tests.fastlife_app.models import Account, Group, Person
+
+
+@x_property(namespace="tests.fastlife_app")
+def all_groups():
+    return []
 
 
 class HelloWorld(XTemplate):
@@ -42,14 +47,15 @@ class AutoForm(XTemplate):
 
 @view_config("autoform", "/autoform", methods=["GET", "POST"])
 async def autoform(
-    request: Request,
     account: Annotated[FormModel[Account], form_model(Account)],
 ) -> AutoForm:
-    request.add_renderer_globals(
-        all_groups=[
-            Group(name="admin"),
-            Group(name="editor"),
-            Group(name="moderator"),
-        ]
+    return AutoForm(
+        model=account,
+        properties={
+            "tests.fastlife_app.all_groups": [
+                Group(name="admin"),
+                Group(name="editor"),
+                Group(name="moderator"),
+            ]
+        },
     )
-    return AutoForm(model=account)
