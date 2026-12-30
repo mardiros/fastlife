@@ -1,12 +1,6 @@
 """Render template using templates containing python f-string like format."""
 
-from typing import Any
-
-from pydantic.fields import FieldInfo
-from xcomponent import Markup
-
 from fastlife import Configurator, Request, configure
-from fastlife.adapters.fastapi.form import FormModel
 from fastlife.domain.model.template import InlineTemplate
 from fastlife.service.templates import (
     AbstractTemplateRenderer,
@@ -21,22 +15,6 @@ class FString(InlineTemplate):
 class FStringTemplateRenderer(AbstractTemplateRenderer[FString]):
     def render_template(self, template: InlineTemplate) -> str:
         return template.template.format(**template.model_dump())
-
-    def pydantic_form(
-        self, model: FormModel[Any], *, token: str | None = None
-    ) -> Markup:
-        raise NotImplementedError
-
-    def pydantic_form_field(
-        self,
-        model: type[Any],
-        *,
-        name: str | None,
-        token: str | None,
-        removable: bool,
-        field: FieldInfo | None,
-    ) -> Markup:
-        raise NotImplementedError
 
 
 class FStringTemplateRendererFactory(AbstractTemplateRendererFactory[FString]):

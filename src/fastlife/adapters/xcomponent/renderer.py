@@ -16,17 +16,25 @@ from fastlife import Request, XTemplate
 from fastlife.adapters.xcomponent.pydantic_form.widget_factory.factory import (
     WidgetFactory,
 )
+from fastlife.adapters.xcomponent.registry import x_property
 from fastlife.config import Configurator, configure
 from fastlife.domain.model.form import FormModel
 from fastlife.service.templates import (
+    AbstactPydanticFormRenderer,
     AbstractTemplateRenderer,
     AbstractTemplateRendererFactory,
 )
 from fastlife.settings import Settings
-from fastlife.shared_utils.resolver import resolve
 
 
-class XTemplateRenderer(AbstractTemplateRenderer[XTemplate]):
+@x_property(name="form", namespace="fastlife.pydantic_form")
+def pydantic_form() -> AbstactPydanticFormRenderer:
+    raise NotImplementedError
+
+
+class XTemplateRenderer(
+    AbstactPydanticFormRenderer, AbstractTemplateRenderer[XTemplate]
+):
     """
     An object that will be initialized by an AbstractTemplateRendererFactory,
     passing the request to process.
@@ -36,15 +44,12 @@ class XTemplateRenderer(AbstractTemplateRenderer[XTemplate]):
     """Associated request that needs a response."""
     catalog: Catalog
 
-    def __init__(
-        self, globals: dict[str, Any], request: Request, catalog: Catalog
-    ) -> None:
+    def __init__(self, request: Request, catalog: Catalog) -> None:
         self.request = request
         self.catalog = catalog
-        self.globals: dict[str, Any] = {**globals}
-        self.globals["pydantic_form"] = self.pydantic_form
+        self.globals: dict[str, Any] = {}
 
-    def pydantic_form(
+    def render_fieldset(
         self, model: FormModel[Any], *, token: str | None = None
     ) -> Markup:
         """
@@ -56,7 +61,7 @@ class XTemplateRenderer(AbstractTemplateRenderer[XTemplate]):
         """
         return WidgetFactory(self, token).get_markup(model)
 
-    def pydantic_form_field(
+    def render_field(
         self,
         model: type[Any],
         *,
@@ -103,11 +108,14 @@ class XTemplateRenderer(AbstractTemplateRenderer[XTemplate]):
         params = {
             k: getattr(template, k) for k in template.__class__.model_fields.keys()
         }
+        properties = params.pop("properties", {})
+        properties["fastlife.pydantic_form.form"] = self
         try:
             ret = self.catalog.render(
                 template.template,
                 namespace=template.namespace,
                 globals=self.globals,
+                properties=properties,
                 **params,
             )
         except (SyntaxError, ValueError) as exc:

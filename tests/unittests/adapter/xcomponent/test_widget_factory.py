@@ -172,8 +172,9 @@ DummyFormModel = FormModel[
 
 class DummyForm(XTemplate):
     template = """
+    from fastlife.pydantic_form import form;
     <Form>
-      { globals.pydantic_form(model=model, token=token) }
+      { form.render_fieldset(model=model, token=token) }
       <Button>Submit</Button>
     </Form>
     """
@@ -183,8 +184,9 @@ class DummyForm(XTemplate):
 
 class PriceForm(XTemplate):
     template = """
+    from fastlife.pydantic_form import form;
     <Form>
-      { globals.pydantic_form(model=model, token=token) }
+      { form.render_fieldset(model=model, token=token) }
       <Button>Submit</Button>
     </Form>
     """
@@ -194,8 +196,9 @@ class PriceForm(XTemplate):
 
 class UserForm(XTemplate):
     template = """
+    from fastlife.pydantic_form import form;
     <Form>
-      { globals.pydantic_form(model=model, token=token) }
+      { form.render_fieldset(model=model, token=token) }
       <Button>Submit</Button>
     </Form>
     """

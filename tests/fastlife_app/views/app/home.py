@@ -25,12 +25,13 @@ async def hello_world(
 
 class AutoForm(XTemplate):
     template = """
+    from fastlife.pydantic_form import form;
     from layout import Layout;
 
     <Layout>
       <div class="max-w-screen-lg mx-auto px-5 bg-white min-h-sceen">
         <Form hx-post="">
-          { globals.pydantic_form(model=model) }
+          { form.render_fieldset(model=model) }
           <Button>Submit</Button>
         </Form>
       </div>

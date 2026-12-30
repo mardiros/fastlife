@@ -4,11 +4,34 @@ Views for pydantic form.
 Pydantic form generate form that may contains fields that requires some ajax query.
 """
 
-from fastapi import Query
+from typing import Any
 
-from fastlife import Configurator, Request, Response, XTemplate, configure
-from fastlife.domain.model.template import InlineTemplate
+from fastapi import Query
+from pydantic.fields import FieldInfo
+
+from fastlife import Configurator, Request, XTemplate, configure
+from fastlife.adapters.xcomponent.registry import PYDANTICFORM_CATALOG_NS
 from fastlife.shared_utils.resolver import resolve_extended
+
+
+class FormField(XTemplate):
+    namespace = PYDANTICFORM_CATALOG_NS
+    template = """
+    from fastlife.pydantic_form import form;
+
+    <>
+    {
+        form.render_field(
+            model, name=name, token=token, removable=removable, field=field
+        )
+    }
+    </>
+    """
+    model: type[Any]
+    name: str | None
+    token: str | None
+    removable: bool
+    field: FieldInfo | None
 
 
 async def show_widget(
@@ -17,25 +40,18 @@ async def show_widget(
     name: str | None = Query(None),
     token: str | None = Query(None),
     removable: bool = Query(False),
-) -> Response:
+) -> FormField:
     """
     This views is used by pydantic_form to generate a nested field asynchronously.
     """
     model_cls = resolve_extended(typ)
-
-    template: InlineTemplate = XTemplate()
-
-    rndr = request.registry.get_renderer(template)(request)
-    lczr = request.registry.localizer(request.locale_name)
-    rndr.globals.update({"request": request, **lczr.as_dict()})
-    data = rndr.pydantic_form_field(
+    return FormField(
         model=model_cls,  # type: ignore
         name=name,
         token=token,
         removable=removable,
         field=None,
     )
-    return Response(data.encode(), headers={"Content-Type": "text/html"})
 
 
 @configure

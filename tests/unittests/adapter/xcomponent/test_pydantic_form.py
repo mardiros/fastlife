@@ -4,8 +4,9 @@ import bs4
 from pydantic import BaseModel, Field
 from xcomponent import Markup
 
-from fastlife import XTemplate
-from fastlife.service.templates import AbstractTemplateRenderer
+from fastlife.service.templates import (
+    AbstactPydanticFormRenderer,
+)
 
 
 class Foo(BaseModel):
@@ -13,12 +14,10 @@ class Foo(BaseModel):
 
 
 def test_pydantic_form_field(
-    renderer: AbstractTemplateRenderer[XTemplate],
+    renderer: AbstactPydanticFormRenderer,
     soup: Callable[[Markup], bs4.BeautifulSoup],
 ):
-    res = renderer.pydantic_form_field(
-        Foo, name="f", token="x", removable=False, field=None
-    )
+    res = renderer.render_field(Foo, name="f", token="x", removable=False, field=None)
     assert soup(res).find(
         "input",
         attrs={

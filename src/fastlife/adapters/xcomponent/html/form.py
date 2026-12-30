@@ -636,7 +636,7 @@ def Radio(
     """
 
     return """
-    from fastlife import thme;
+    from fastlife import theme;
 
     <div class={div_class or theme.RADIO_DIV_CLASS}>
         <input type="radio" name={name} id={id} value={value}

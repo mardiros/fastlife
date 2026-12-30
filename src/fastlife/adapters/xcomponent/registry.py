@@ -2,7 +2,7 @@ from collections import defaultdict
 from collections.abc import Callable
 
 from xcomponent import Catalog
-from xcomponent.service.catalog import Component, Function
+from xcomponent.service.catalog import Component, Function, Property
 
 from fastlife.adapters.tamahagane import RegistryHub, th_attach
 
@@ -21,9 +21,7 @@ class XComponentRegistry:
     components: dict[str, dict[str, Component]]
 
     functions: dict[str, dict[str, Function]]
-    properties: dict[
-        str, dict[str, Function]
-    ]  # FIXME type is Property in future xcomponent
+    properties: dict[str, dict[str, Property]]
 
     def __init__(self) -> None:
         self.components = defaultdict(dict)
@@ -53,7 +51,7 @@ class XComponentRegistry:
     def register_xproperty(
         self,
         name: str,
-        prop: Function,
+        prop: Property,
         *,
         namespace: str,
     ) -> None:
@@ -144,7 +142,7 @@ def x_property(
     *,
     name: str | None = None,
     namespace: str | None = None,
-) -> Callable[[Function], Function]:
+) -> Callable[[Property], Property]:
     """
     Register a component to the XComponent function for the application.
 
@@ -157,7 +155,7 @@ def x_property(
     """
     function_name = name
 
-    def decorator(wrapped: Function) -> Function:
+    def decorator(wrapped: Property) -> Property:
         def callback(registry: RegistryHub) -> None:
             registry.fastlife.register_xproperty(
                 function_name or wrapped.__name__,  # type: ignore
