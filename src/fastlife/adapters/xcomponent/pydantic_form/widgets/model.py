@@ -16,7 +16,7 @@ from .base import TWidget, Widget
 
 class ModelWidget(Widget[Sequence[TWidget]]):
     template = """
-    from fastlife import theme;
+    from fastlife import i18n, theme;
 
     <Widget widget_id={id} removable={removable}>
     <div id={id}>
@@ -24,7 +24,7 @@ class ModelWidget(Widget[Sequence[TWidget]]):
           if (nested) <>
             <Details>
               <Summary id={id + '-summary'}>
-                <H3 class={theme.H3_SUMMARY_CLASS}>{ globals.gettext(title) }</H3>
+                <H3 class={theme.H3_SUMMARY_CLASS}>{ i18n.gettext(title) }</H3>
                 <OptionalErrorText text={error} />
               </Summary>
               <div>

@@ -35,6 +35,8 @@ class Checkable(BaseModel):
 @x_component(namespace=PYDANTICFORM_CATALOG_NS)
 def PydanticFormChecklistItem(value: Checkable, globals: Any) -> str:
     return """
+    from fastlife import i18n;
+
     <div class="flex items-center mb-4">
         <Checkbox name={value.field_name} type="checkbox"
             id={value.id}
@@ -42,7 +44,7 @@ def PydanticFormChecklistItem(value: Checkable, globals: Any) -> str:
             checked={value.checked} />
         <Label for={value.id}
             class="ms-2 text-base text-neutral-900 dark:text-white">
-            {globals.gettext(value.label)}
+            {i18n.gettext(value.label)}
         </Label>
         <OptionalErrorText text={value.error} />
     </div>
@@ -55,11 +57,12 @@ class ChecklistWidget(Widget[Sequence[Checkable]]):
     """
 
     template = """
-    from fastlife import theme;
+    from fastlife import i18n, theme;
+
     <Widget widget_id={id} removable={removable}>
       <Details>
         <Summary id={id + '-summary'}>
-          <H3 class={theme.H3_SUMMARY_CLASS}>{globals.gettext(title)}</H3>
+          <H3 class={theme.H3_SUMMARY_CLASS}>{i18n.gettext(title)}</H3>
           <OptionalErrorText text={error} />
         </Summary>
         <div class="p-4">

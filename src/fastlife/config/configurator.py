@@ -630,7 +630,6 @@ class GenericConfigurator(Generic[TRegistry]):
         * `gettext`, `ngettext`, `dgettext`, `dngettext`, `pgettext`, `dpgettext`,
         `npgettext`, `dnpgettext` methods are installed for i18n purpose.
         """
-        lczr = request.registry.localizer(request.locale_name)
         custom_globals = {}
         renderer_globals: dict[str, Any] = {
             **self._renderer_globals,
@@ -643,7 +642,6 @@ class GenericConfigurator(Generic[TRegistry]):
             custom_globals[key] = val
         return {
             "request": request,
-            **lczr.as_dict(),
             **custom_globals,
             **request.renderer_globals,
         }

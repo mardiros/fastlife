@@ -13,9 +13,11 @@ class TextWidget(Widget[Builtins]):
     """
 
     template = """
+    from fastlife import i18n;
+
     <Widget widget_id={id} removable={removable}>
       <div class="pt-4">
-        <Label for={id}>{globals.gettext(title)}</Label>
+        <Label for={id}>{i18n.gettext(title)}</Label>
         <OptionalErrorText text={error} />
         <Input name={name} value={value} type={input_type} id={id}
           aria-label={aria_label} placeholder={placeholder}
@@ -39,9 +41,11 @@ class PasswordWidget(Widget[SecretStr]):
     """
 
     template = """
+    from fastlife import i18n;
+
     <Widget widget_id={id} removable={removable}>
       <div class="pt-4">
-        <Label for={id}>{globals.gettext(title)}</Label>
+        <Label for={id}>{i18n.gettext(title)}</Label>
         <OptionalErrorText text={error} />
         <Password name={name} type={input_type} id={id}
           autocomplete={
@@ -92,9 +96,11 @@ class TextareaWidget(Widget[str | Sequence[str]]):
     """
 
     template = """
+    from fastlife import i18n;
+
     <Widget widget_id={id} removable={removable}>
       <div class="pt-4">
-        <Label for={id}>{globals.gettext(title)}</Label>
+        <Label for={id}>{i18n.gettext(title)}</Label>
         <OptionalErrorText text={error} />
         <Textarea name={name} id={id} aria-label={aria_label}>
             {

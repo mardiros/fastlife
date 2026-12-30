@@ -22,13 +22,13 @@ class UnionWidget(Widget[TWidget]):
     """
 
     template = """
-    from fastlife import theme;
+    from fastlife import i18n, theme;
 
     <Widget widget_id={id} removable={removable}>
       <div id={id}>
         <Details>
           <Summary id={id + '-union-summary'}>
-            <H3 class={theme.H3_SUMMARY_CLASS}>{ globals.gettext(title) }</H3>
+            <H3 class={theme.H3_SUMMARY_CLASS}>{ i18n.gettext(title) }</H3>
             <OptionalErrorText text={error} />
           </Summary>
           <div hx-sync="this" id={id + "-child"} class="flex flex-row gap-2 mt-2">
@@ -44,7 +44,7 @@ class UnionWidget(Widget[TWidget]):
                     hx-vals={typ.params}
                     id={typ.id}
                     onclick={"document.getElementById('" + id + "-remove-btn').hidden=false"}
-                    class={theme.SECONDARY_BUTTON_CLASS}>{globals.gettext(typ.title)}</Button>
+                    class={theme.SECONDARY_BUTTON_CLASS}>{i18n.gettext(typ.title)}</Button>
                 }
               }
             }
@@ -57,7 +57,7 @@ class UnionWidget(Widget[TWidget]):
                 class={theme.SECONDARY_BUTTON_CLASS}
                 onclick={'resetUnion("' + id + '")'}
                 >
-                {globals.gettext("Remove")}
+                {i18n.gettext("Remove")}
             </Button>
             <script>
                 function resetUnion(id) {
@@ -79,7 +79,7 @@ class UnionWidget(Widget[TWidget]):
                   hx-vals={typ.params}
                   id={typ.id}
                   onclick={"document.getElementById('" + id + "-remove-btn').hidden=false"}
-                  class={theme.SECONDARY_BUTTON_CLASS}>{globals.gettext(typ.title)}</Button>
+                  class={theme.SECONDARY_BUTTON_CLASS}>{i18n.gettext(typ.title)}</Button>
               }
             }
           </div>
