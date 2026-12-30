@@ -1,7 +1,7 @@
 """Inline templates."""
 
-from collections.abc import Mapping
-from typing import ClassVar
+from collections.abc import Mapping, MutableMapping
+from typing import Any, ClassVar
 
 from pydantic import BaseModel, Field
 from pydantic.config import ConfigDict
@@ -29,6 +29,9 @@ class InlineTemplate(BaseModel):
 
     http_headers: Mapping[str, str] = Field(default_factory=dict)
     """Inject http headers in the response"""
+
+    properties: MutableMapping[str, Any] = Field(default_factory=dict)
+    """Inject properties values for the xcomponent template engine."""
 
 
 class XTemplate(InlineTemplate):
