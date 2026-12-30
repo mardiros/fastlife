@@ -426,7 +426,6 @@ def Checkbox(
 @x_component(namespace=BUILTINS_CATALOG_NS)
 def Password(
     name: str,
-    globals: Mapping[str, str],
     id: str | None = None,
     class_: str | None = None,
     aria_label: str | None = None,
@@ -459,7 +458,6 @@ def Password(
     where sensitive information needs to be collected.
 
     :param name: Name attribute for the password input element (used in form submission)
-    :param globals: Global template variables including default CSS classes
     :param id: Unique identifier for the password input element
     :param class_: CSS class for the password input element, defaults to
                   :attr:`fastlife.template_globals.Globals.INPUT_CLASS`
@@ -500,7 +498,6 @@ def Password(
 @x_component(namespace=BUILTINS_CATALOG_NS)
 def Label(
     children: XNode,
-    globals: Mapping[str, str],
     for_: str | None = None,
     id: str | None = None,
     class_: str | None = None,
@@ -513,7 +510,6 @@ def Label(
     element using the `for_` attribute.
 
     :param children: Content to be displayed within the label element
-    :param globals: Global template variables including default CSS classes
     :param for_: ID of the form element this label is associated with
     :param id: Unique identifier for the label element
     :param class_: CSS class for the label element, defaults to
@@ -655,7 +651,6 @@ def Radio(
 @x_component(namespace=BUILTINS_CATALOG_NS)
 def Textarea(
     children: XNode,
-    globals: Mapping[str, str],
     name: str,
     id: str | None = None,
     class_: str | None = None,
@@ -671,7 +666,6 @@ def Textarea(
     descriptions, or any other multi-line text input.
 
     :param children: Initial content to be displayed within the textarea
-    :param globals: Global template variables including default CSS classes
     :param name: Name attribute for the textarea element (used in form submission)
     :param id: Unique identifier for the textarea element
     :param class_: CSS class for the textarea element, defaults to

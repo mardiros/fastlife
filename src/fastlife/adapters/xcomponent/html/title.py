@@ -15,7 +15,6 @@ def H1(
     <h1> html tag rendering
 
     :param children: child node.
-    :param globals: injected root component globals variables.
     :param id: unique identifier of the element.
     :param class_: css class for the node, defaults to
         :attr:`fastlife.template_globals.Globals.H1_CLASS`.
@@ -39,7 +38,6 @@ def H2(
     <h2> html tag rendering
 
     :param children: child node.
-    :param globals: injected root component globals variables.
     :param id: unique identifier of the element.
     :param class_: css class for the node, defaults to
         :attr:`fastlife.template_globals.Globals.H2_CLASS`.
@@ -63,7 +61,6 @@ def H3(
     <h3> html tag rendering
 
     :param children: child node.
-    :param globals: injected root component globals variables.
     :param id: unique identifier of the element.
     :param class_: css class for the node, defaults to
         :attr:`fastlife.template_globals.Globals.H3_CLASS`.
@@ -87,7 +84,6 @@ def H4(
     <h4> html tag rendering
 
     :param children: child node.
-    :param globals: injected root component globals variables.
     :param id: unique identifier of the element.
     :param class_: css class for the node, defaults to
         :attr:`fastlife.template_globals.Globals.H4_CLASS`.
@@ -111,7 +107,6 @@ def H5(
     <h5> html tag rendering
 
     :param children: child node.
-    :param globals: injected root component globals variables.
     :param id: unique identifier of the element.
     :param class_: css class for the node, defaults to
         :attr:`fastlife.template_globals.Globals.H5_CLASS`.
@@ -135,7 +130,6 @@ def H6(
     <h6> html tag rendering
 
     :param children: child node.
-    :param globals: injected root component globals variables.
     :param id: unique identifier of the element.
     :param class_: css class for the node, defaults to
         :attr:`fastlife.template_globals.Globals.H6_CLASS`.
