@@ -77,8 +77,8 @@ class TextareaWidget(Widget[str | Sequence[str]]):
     Render a Textearea for a string or event a sequence of string.
 
     ```
-    from fastlife.adapters.jinjax.widgets.base import CustomWidget
-    from fastlife.adapters.jinjax.widgets.text import TextareaWidget
+    from fastlife.adapters.xcomponent.widgets.base import CustomWidget
+    from fastlife.adapters.xcomponent.widgets.text import TextareaWidget
     from pydantic import BaseModel, Field, field_validator
 
     class TaggedParagraphForm(BaseModel):
