@@ -83,10 +83,9 @@ class XTemplateRenderer(AbstractTemplateRenderer[XTemplate]):
         try:
             ret = self.catalog.render(
                 template.template,
+                {**params, "globals": self.globals},
                 namespace=template.namespace,
-                globals=self.globals,
                 properties=properties,
-                **params,
             )
         except (SyntaxError, ValueError) as exc:
             raise SyntaxError(

@@ -62,7 +62,7 @@ def write_icons(file: IO[str]):
             f"onclick=\"copyText('{name}')\">\n"
         )
         out += catalog.render(
-            """<Icon name={name} class="w-16 h-16" title={name} />""", name=name
+            """<Icon name={name} class="w-16 h-16" title={name} />""", {"name": name}
         ).replace("\n", "    \n")
         out += f'<div>&lt;Icon name="{name}" /&gt;</div>'
         out += "</div>\n"
