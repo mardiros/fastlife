@@ -26,16 +26,6 @@ Starlette
 
   Website: https://starlette.dev/
 
-Jinjax
-  JinjaX is a template engine for made for clarity.
-  It is an extension of the Jinja2 template engine.
-  Fastlife used to comes with Jinjax.
-  The template has changed many time its component attribute syntax,
-  from JSX to VueJS and now for more recent version, double curly brace.
-
-  The support of this template engine has been discontinued in favor of {term}`XComponent`
-
-  Website: https://jinjax.scaletti.dev/
 
 Locality Of Behavior
   An HTMX, or Hypermedia driven application principle that says:
@@ -67,7 +57,7 @@ Pydantic
   work with Python classes.
 
   In Fastlife, Pydantic models are also used to generate HTML form models using
-  a set of extensible {mod}`fastlife.adapters.jinjax.widgets`.
+  a set of extensible {mod}`fastlife.adapters.xcomponent.widgets`.
 
   Website: https://docs.pydantic.dev/latest/
 
@@ -103,7 +93,7 @@ Tamahagane
   Website: https://mardiros.github.io/tamahagane/
 
 Widget
-  A widget in fastlife refer to a {term}`JinjaX` compoment made for handling data input
+  A widget in fastlife refer to a {term}`XComponent` component made for handling data input
   in a form for a {term}`Pydantic` field.
 
 XComponent

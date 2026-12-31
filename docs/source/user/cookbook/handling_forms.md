@@ -181,7 +181,7 @@ boolean use `checkboxes <Checkbox>`, enum types use
 
 It is also possible to create widgets and use an annotation in order to get
 a full control of the rendering. We just need to inherits a class from
-{class}`fastlife.adapters.jinjax.widgets.base.Widget`
+{class}`fastlife.adapters.xcomponent.widgets.base.Widget`
 
 ### Example of form using different widgets
 

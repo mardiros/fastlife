@@ -49,9 +49,6 @@ buildiconcss:
     cat docs/source/iconswall/iconwall.css >> docs/source/iconswall/IconsCss.jinja
     echo "</style>" >> docs/source/iconswall/IconsCss.jinja
 
-buildicons:
-    uv run scripts/build_heroicon_tags.py
-
 
 compiletestlocales:
     uv run pybabel extract \
