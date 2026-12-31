@@ -10,7 +10,7 @@ APScheduler
   Website: https://apscheduler.readthedocs.io/en/3.x/
 
 FastAPI
-  FastAPI is micro frameword based on ASGI.
+  FastAPI is a web framework based on Starlette.
 
   Website: https://fastapi.tiangolo.com/
 
@@ -20,6 +20,11 @@ HTMX
   Fastlife is a web framework made for this kind of architecture arround HTMX.
 
   Website: https://htmx.org/
+
+Starlette
+  Starlette is a lightweight, async-first ASGI framework for Python.
+
+  Website: https://starlette.dev/
 
 Jinjax
   JinjaX is a template engine for made for clarity.

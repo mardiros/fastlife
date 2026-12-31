@@ -6,7 +6,7 @@ to start scheduled job based on {term}`APScheduler`
 the scheduler must be installed using the configurator
 method {meth}`fastlife.config.configurator.GenericConfigurator.set_job_scheduler`
 during the bootstrap and before scanning installed jobs using the decorator
-{function}`fastlife.config.jobs.scheduled_job`.
+{func}`fastlife.config.jobs.scheduled_job`.
 """
 
 import abc
