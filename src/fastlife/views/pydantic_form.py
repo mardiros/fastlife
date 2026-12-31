@@ -7,7 +7,6 @@ Pydantic form generate form that may contains fields that requires some ajax que
 from typing import Any
 
 from fastapi import Query
-from pydantic.fields import FieldInfo
 
 from fastlife import Configurator, Request, XTemplate, configure
 from fastlife.adapters.xcomponent.registry import PYDANTICFORM_CATALOG_NS
@@ -22,7 +21,7 @@ class FormField(XTemplate):
     <>
     {
         form.render_field(
-            model, name=name, token=token, removable=removable, field=field
+            model, name=name, token=token, removable=removable, field=null
         )
     }
     </>
@@ -31,7 +30,6 @@ class FormField(XTemplate):
     name: str | None
     token: str | None
     removable: bool
-    field: FieldInfo | None
 
 
 async def show_widget(
@@ -50,7 +48,6 @@ async def show_widget(
         name=name,
         token=token,
         removable=removable,
-        field=None,
     )
 
 

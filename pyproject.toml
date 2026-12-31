@@ -32,7 +32,7 @@ dependencies = [
   "python-multipart >=0.0.13,<1",
   "tamahagane >=1,<2",
   "typer >=0.21.1,<0.22.0",
-  "xcomponent >=0.17,<0.18",
+  "xcomponent >=0.17.1,<0.18",
 ]
 
 [project.urls]
