@@ -20,7 +20,7 @@ classifiers = [
   "Topic :: Internet :: WWW/HTTP",
   "Typing :: Typed",
 ]
-version = "0.47.1"
+version = "0.48.0"
 requires-python = ">=3.11,<4"
 dependencies = [
   "apscheduler >=3.11.2,<4",

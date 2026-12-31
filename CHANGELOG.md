@@ -1,3 +1,18 @@
+## 0.48.0  - Released on 2026-12-31
+* Upgrade xcomponent and adapt with major changes.
+  Since XComponent now as a better native supports of namespace, all the api
+  that use the "use" keyword to make Catalogs interroperable are removed.
+  There is only one catalog with many namespaces.
+* Decorarator `@x_function` are now in namespaces.
+* All template can use the syntax 'import stuff from namespace;' inside templates.
+* New decorator `@x_property` has been added to create new properties.
+* The `globals` rendering variable is not used anymore to access all internal stuff.
+    * for internationalization, use `from fastlife import i18n;` and `{i18n.gettext(...)}` instead of `{globals.gettext(...)}`
+    * for theme, use `from fastlife import theme;` to access all css classes.
+    * for request, use `from fastlife import request` to access the request object.
+    * to access the authenticated user, known as identity in the security policy, use `from fastlife import authenticated_user`.
+* All references to JinjaX has been removed.
+
 ## 0.47.1  - Released on 2026-12-28
 * Freeze XComponent dependency. The 0.16 version is not compatible with the current version.
   The next version of fastlife will be a major changes with api breaks to support this version.

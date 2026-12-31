@@ -29,7 +29,7 @@ from .adapters.xcomponent.pydantic_form.widgets.text import (
     TextWidget,
 )
 from .adapters.xcomponent.pydantic_form.widgets.union import UnionWidget
-from .adapters.xcomponent.registry import x_component, x_function
+from .adapters.xcomponent.registry import x_component, x_function, x_property
 from .config import (
     Configurator,
     GenericConfigurator,
@@ -132,6 +132,7 @@ __all__ = [
     "XTemplate",
     "x_component",
     "x_function",
+    "x_property",
     # Widgets
     "CustomWidget",
     "Widget",
